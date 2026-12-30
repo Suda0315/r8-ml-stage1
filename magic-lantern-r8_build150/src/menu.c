@@ -39,6 +39,7 @@
 #include "debug.h"
 #include "lvinfo.h"
 #include "powersave.h"
+#include "ml_i18n_lookup.h"
 
 #define CONFIG_MENU_ICONS
 //~ #define CONFIG_MENU_DIM_HACKS
@@ -2321,8 +2322,8 @@ static char* menu_help_get_line(const char* help, int line, char buf[MENU_MAX_HE
 
 static char* pickbox_string(struct menu_entry * entry, int i)
 {
-    if (entry->choices) return (char*) entry->choices[i - entry->min];
-    if (entry->min == 0 && entry->max == 1) return i ? "ON" : "OFF";
+    if (entry->choices) return (char*) ml_i18n_lookup(entry->choices[i - entry->min]);
+    if (entry->min == 0 && entry->max == 1) return (char*) ml_i18n_lookup(i ? "ON" : "OFF");
 
     // not configured; just use some reasonable defaults
     static char msg[20];
@@ -2554,11 +2555,11 @@ entry_default_display_info(
     info->enabled = entry_guess_enabled(entry);
     info->warning_level = check_default_warnings(entry, warning);
     
-    snprintf(name, sizeof(name), "%s", entry->name);
+    snprintf(name, sizeof(name), "%s", ml_i18n_lookup(entry->name));
 
     if (entry->choices && SELECTED_INDEX(entry) >= 0 && SELECTED_INDEX(entry) < NUM_CHOICES(entry))
     {
-        STR_APPEND(value, "%s", entry->choices[SELECTED_INDEX(entry)]);
+        STR_APPEND(value, "%s", ml_i18n_lookup(entry->choices[SELECTED_INDEX(entry)]));
     }
 
     else if (IS_ML_PTR(entry->priv) &&
@@ -2567,7 +2568,7 @@ entry_default_display_info(
     {
         if (entry->min == 0 && entry->max == 1)
         {
-            STR_APPEND(value, MENU_INT(entry) ? "ON" : "OFF");
+            STR_APPEND(value, ml_i18n_lookup(MENU_INT(entry) ? "ON" : "OFF"));
         }
         else
         {
@@ -2773,7 +2774,7 @@ entry_print(
             {
                 /* we have some space to show the menu where the original entry is coming from */
                 /* (or at least some part of it) */
-                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", entry->parent_menu->name);
+                snprintf(new_name, MIN(extra_len + 1, sizeof(new_name)), "%s", ml_i18n_lookup(entry->parent_menu->name));
                 STR_APPEND(new_name, " - ");
             }
 

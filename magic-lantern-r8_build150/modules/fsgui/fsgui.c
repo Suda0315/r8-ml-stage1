@@ -1,5 +1,6 @@
 /* Film Shelf / Colour Creator / White Balance GUI module for Canon EOS R8. */
 #include "fsgui_internal.h"
+#include "ml_i18n_str.h"
 
 fsg_shelf_t    fsg_shelf;
 fs_wb_t        fsg_wb;
@@ -139,8 +140,8 @@ int            fsg_tool_sel;
 static const char    *fsg_tool_labels[FSGUI_TOOL_N] =
 {
     "Dump User Def 1 -> SD",
-    "Reload ML/FILM/ from SD",
-    "Reset WB Shift to 0/0",
+    CN_RELOAD_ML_FILM_FROM_SD,
+    CN_RESET_WB_SHIFT_TO_0_0,
 };
 
 /* Captured User Def 1 blob header from Canon PropMgr (for read-only dump).
@@ -175,7 +176,7 @@ static void fsgui_draw_aspect(void)
     bmp_fill(COLOR_BLACK, 0, 0, 720, 480);
 
     bmp_fill(COLOR_RED, 0, 0, 720, 34);
-    bmp_printf(FONT_LARGE, 16, 6, "ASPECT RATIO");
+    bmp_printf(FONT_LARGE, 16, 6, CN_ASPECT_RATIO);
 
     for (int i = 0; i < n; i++)
     {
@@ -197,7 +198,7 @@ static void fsgui_draw_aspect(void)
     bmp_printf(FONT_SMALL, 20, 420,
                "XPan 2.71:1 = pick 16:9 + ROM ratio patch");
     bmp_printf(FONT_SMALL, 20, 452,
-               "LEFT/RIGHT choose   SET save   Q screen   MENU exit");
+               CN_FSGUI_HINT);
 }
 
 /* ---------- screen 3: TOOLS ---------- */
@@ -222,7 +223,7 @@ static void fsgui_draw_tools(void)
     bmp_fill(COLOR_BLACK, 0, 0, 720, 480);
 
     bmp_fill(COLOR_RED, 0, 0, 720, 34);
-    bmp_printf(FONT_LARGE, 16, 6, "FILM SIM / TOOLS");
+    bmp_printf(FONT_LARGE, 16, 6, CN_FILM_SIM_TOOLS);
 
     for (int i = 0; i < FSGUI_TOOL_N; i++)
     {
