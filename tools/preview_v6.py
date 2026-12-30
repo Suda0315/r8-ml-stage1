@@ -11,10 +11,10 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HDR = os.path.join(REPO, 'magic-lantern-r8_build150', 'src', 'ml_icons.h')
 
-# Amber scheme (index 1) of mui_schemes
-C = dict(bg=0x121110, side=0x1c1a18, sel=0x34302a, text=0xf5f1ea, muted=0x9a938a,
-         accent=0xf2a93b, sel_text=0xffffff, sel_val=0xf2a93b, panel=0x24211e,
-         line=0x3a3630)
+# Light (white) scheme (index 5) of mui_schemes
+C = dict(bg=0xfaf9f7, side=0xf2f0ec, sel=0xf1f0ed, text=0x1c1b19, muted=0x9a958c,
+         accent=0xc4882b, sel_text=0x141312, sel_val=0xc4882b, panel=0xffffff,
+         line=0xe4e1da)
 
 def rgb(v):
     return ((v >> 16) & 255, (v >> 8) & 255, v & 255)

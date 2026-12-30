@@ -48,7 +48,7 @@
 #endif
 
 static CONFIG_INT("menu.style", menu_style, 1);     /* 0 = Classic, 1 = Sidebar, 2 = Touch, 3 = Canon */
-static CONFIG_INT("menu.colors", menu_colors, 1);   /* index into mui_schemes; v5.62: default Amber (riz's pick) */
+static CONFIG_INT("menu.colors", menu_colors, 5);   /* index into mui_schemes; v6: default Light (white) */
 #if MUI_HAS_TOUCH_INPUT
 static CONFIG_INT("menu.touch", menu_touch, 1);     /* v5.113: taps act in the Touch style */
 static CONFIG_INT("menu.smooth", menu_smooth, 1);   /* v5.115: Touch style lists / tabs follow the finger and glide */
@@ -78,7 +78,7 @@ static int mui_touch_log = 0;                       /* v5.113: Debug > Touch log
 #define MUI_DIM         (MUI_COLOR_FIRST + 14)  /* entries that can't work now */
 #define MUI_LINE        (MUI_COLOR_FIRST + 15)  /* separators, scroll track */
 
-#define MUI_NSCHEMES 5
+#define MUI_NSCHEMES 6
 static const uint32_t mui_schemes[MUI_NSCHEMES][MUI_NCOLORS] = {
     /*  BG        SIDE      SEL       TEXT      MUTED     ACCENT    SEL_TEXT  SEL_VAL   SEL_MUT   ACC_TEXT  WARN      TRK_OFF   KNOB_OFF  PANEL     DIM       LINE */
     { 0x000000, 0x151718, 0xffffff, 0xf5f5f5, 0x8b9093, 0x40d6c8, 0x000000, 0x007a70, 0x555a5d, 0x002420, 0xffb02e, 0x3a3f42, 0xbdc2c5, 0x151718, 0x5f6467, 0x2c3133 }, /* Teal */
@@ -86,6 +86,7 @@ static const uint32_t mui_schemes[MUI_NSCHEMES][MUI_NCOLORS] = {
     { 0x0f1113, 0x1a1d21, 0x26354b, 0xf3f4f5, 0x8c939c, 0x5aa9ff, 0xffffff, 0xc9dcf3, 0xa8b0ba, 0x06121f, 0xffb547, 0x3a4048, 0x8a929c, 0x20252c, 0x5d646d, 0x2a2f36 }, /* Blue */
     { 0x000000, 0x140000, 0x4a0000, 0xff5a4a, 0x9a2a22, 0xff3020, 0xffb0a0, 0xff6a50, 0xc04030, 0x000000, 0xff8a00, 0x3a0a08, 0x9a2a22, 0x140000, 0x5a1a14, 0x2a0806 }, /* Night red */
     { 0x000000, 0x000000, 0xffffff, 0xffffff, 0xd0d0d0, 0xffff00, 0x000000, 0x000000, 0x404040, 0x000000, 0xff9900, 0x606060, 0xffffff, 0x000000, 0x909090, 0xffffff }, /* High contrast */
+    { 0xfaf9f7, 0xf2f0ec, 0xf1f0ed, 0x1c1b19, 0x9a958c, 0xc4882b, 0x141312, 0xc4882b, 0xa39e94, 0xffffff, 0xd9502f, 0xdad7cf, 0xffffff, 0xffffff, 0xb0aba1, 0xe4e1da }, /* Light */
 };
 
 /* layout: Sidebar values, Touch values when Menu style = Touch, Canon when Menu style = Canon */
@@ -3019,14 +3020,15 @@ static struct menu_entry mui_prefs_menu[] = {
         .name       = "Menu colours",
         .priv       = &menu_colors,
         .max        = MUI_NSCHEMES - 1,
-        .choices    = CHOICES("Teal", "Amber", "Blue", "Night red", "High contrast"),
+        .choices    = CHOICES("Teal", "Amber", "Blue", "Night red", "High contrast", "Light"),
         .update     = mui_colors_update,
         .help       = "Sidebar / Touch colours. In Canon style only Night red applies.",
         .help2      = "Teal: black with teal and a white highlight.\n"
                       "Amber: warm dark grey with amber.\n"
                       "Blue: cool dark grey with blue.\n"
                       "Night red: dim red only, keeps your eyes used to the dark.\n"
-                      "High contrast: black, white and yellow, for bright sun.",
+                      "High contrast: black, white and yellow, for bright sun.\n"
+                      "Light: white cards with amber, closest to the v6 design.",
     },
 #if MUI_HAS_TOUCH_INPUT
     {

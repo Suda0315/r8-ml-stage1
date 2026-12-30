@@ -4,7 +4,7 @@
 
 ## 变化
 
-- `autoexec.bin` 326,016 B（XOR=0，footer `E12FFF13` 一致）
+- `autoexec.bin` 326,144 B（XOR=0，footer `E12FFF13` 一致）
   - `src/rbf_font.c`：1 字节伪编码 CJK 渲染，28×28 黑体点阵内嵌 core
   - `src/menu.c`：`info->name` / `info->value` / `pickbox_string` / `print_help_line` 接入显示映射，未命中保留英文兜底
   - `src/ml_icons.h` + `src/menu_sidebar_r.c`：侧栏菜单行首 24px 单色图标（8 枚：胶片/滤镜/LUT/电量/白平衡/勾/沙漏/叉），tab 与顶栏标题中文；行文字统一右移 30px 留图标栏
@@ -53,3 +53,4 @@
 - 面包屑行（y 54）：左侧 `胶片 > 胶片架`，右侧分页 `2/4` 与 `MENU 返回` 提示（仅子菜单内显示）。
 - 只改 `src/menu_sidebar_r.c` 的坐标与绘制；Touch(2)/Canon(3)/Classic(0) 样式未动。
 - 预览脚本 `tools/preview_v6.py` → `docs/ui_v6_preview.png`（近似渲染，仅供对照）。
+- Light 配色（新增第 6 套，默认）：白底 #faf9f7、白卡片、浅灰选中行、琥珀橙 #c4882b；可在 设置 > Menu colours 里切回 Amber 等 5 套。
