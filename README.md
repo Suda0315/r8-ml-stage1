@@ -38,10 +38,12 @@
 - 原生 C-Log2 拍摄、`.pf2`、`.pf3` 离线转 83k、中文菜单：均不可用/未做
 - RAW/CRX/CRM 无声音；`.CRM` 需作者 MLV App fork
 
-## 后续计划（Stage 2，待执行）
+## Stage 2 · 精简版（已完成）
 
-1. 卡包层删除未启用/不可用的 25 个 `.mo`，不动核心 `autoexec.bin` 与 7 个启用模块
-2. 极简 UI：只做素材层（配色/图标/选中态 + 高频中文对照），不重写核心渲染
-3. 可选：一键拍摄预设，把胶片+LUT+WB 转换前置，缓解「导入滤镜马上拍会卡」
+- 卡包：`stage1-verified/R8_150_SD_CARD_minimal/`
+- 功能减法：7 模块 → 4 模块（`batt_v`、`fsgui`、`looks`、`lvlut`）；删 `ogate`（拍不了 Open Gate）、`audiose`、`mlv_lite` 及其余 25 个未启用 `.mo`
+- 核心 `autoexec.bin`、胶片架视觉、`ML/FILM`、`ML/LOOKS`、`ML/LUT` 全部未动；校验通过（95 个符号全部可解析、XOR=0、magic `E12FFF13`）
+- 中文对照卡：`stage1-verified/docs/R8_150_精简版_中文对照卡.md`
+- 回滚：`stage1-verified/R8_150_SD_CARD_bootfix/` 为完整 7 模块基线
 
 > 注：源码目录内 `origin` 仍指向上游 `DangLamTung/...`，是本仓库的子目录而非本仓库 remote；归档时勿误推上游。
