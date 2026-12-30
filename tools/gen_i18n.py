@@ -85,7 +85,7 @@ gdi.TextOutW.argtypes = [wintypes.HDC, ctypes.c_int, ctypes.c_int,
 gdi.DeleteObject.argtypes = [wintypes.HGDIOBJ]
 gdi.DeleteDC.argtypes = [wintypes.HDC]
 
-def render_glyph(ch, face='SimHei', size=-25):
+def render_glyph(ch, face='Microsoft YaHei', size=-25, weight=700, thresh=120):
     bi = BITMAPINFO()
     bi.bmiHeader.biSize = ctypes.sizeof(BITMAPINFOHEADER)
     bi.bmiHeader.biWidth = W
@@ -95,7 +95,7 @@ def render_glyph(ch, face='SimHei', size=-25):
     hdc = gdi.CreateCompatibleDC(0)
     lf = LOGFONTW()
     lf.lfHeight = size
-    lf.lfWeight = 400
+    lf.lfWeight = weight
     lf.lfCharSet = 134           # GB2312_CHARSET
     lf.lfFaceName = face
     hf = gdi.CreateFontIndirectW(ctypes.byref(lf))
@@ -105,12 +105,12 @@ def render_glyph(ch, face='SimHei', size=-25):
     oldb = gdi.SelectObject(hdc, hbmp)
     gdi.SetBkColor(hdc, 0)
     gdi.SetTextColor(hdc, 0xFFFFFF)
-    gdi.TextOutW(hdc, 1, 1, ch, 1)
+    gdi.TextOutW(hdc, 0, 0, ch, 1)
     data = ctypes.string_at(ptr.value, W * H * 4)
     out = bytearray(BYTES_PER_GLYPH)
     for y in range(H):
         for x in range(W):
-            if data[(y * W + x) * 4 + 2] > 127:   # R channel
+            if data[(y * W + x) * 4 + 2] > thresh:   # R channel
                 out[y * STRIDE + x // 8] |= (1 << (x % 8))
     gdi.SelectObject(hdc, oldb)
     gdi.SelectObject(hdc, oldf)

@@ -4,7 +4,7 @@
 
 ## 变化
 
-- `autoexec.bin` 326,144 B（XOR=0，footer `E12FFF13` 一致）
+- `autoexec.bin` 328,128 B（XOR=0，footer `E12FFF13` 一致）
   - `src/rbf_font.c`：1 字节伪编码 CJK 渲染，28×28 黑体点阵内嵌 core
   - `src/menu.c`：`info->name` / `info->value` / `pickbox_string` / `print_help_line` 接入显示映射，未命中保留英文兜底
   - `src/ml_icons.h` + `src/menu_sidebar_r.c`：侧栏菜单行首 24px 单色图标（8 枚：胶片/滤镜/LUT/电量/白平衡/勾/沙漏/叉），tab 与顶栏标题中文；行文字统一右移 30px 留图标栏
@@ -54,3 +54,11 @@
 - 只改 `src/menu_sidebar_r.c` 的坐标与绘制；Touch(2)/Canon(3)/Classic(0) 样式未动。
 - 预览脚本 `tools/preview_v6.py` → `docs/ui_v6_preview.png`（近似渲染，仅供对照）。
 - Light 配色（新增第 6 套，默认）：白底 #faf9f7、白卡片、浅灰选中行、琥珀橙 #c4882b；可在 设置 > Menu colours 里切回 Amber 等 5 套。
+
+## v7 清理 CLog2 / 全量图标 / 点阵重绘 / 二选一条目面板
+- 删除 CLog2：`模块 lvlut` 去掉 `CLog2 profile` 子菜单与 `ML/LUT/clog2.*` 三个文件（备份见仓库 `backup/removed_clog2_20261230/`）。
+- 实时 3D LUT > 对数曲线：选项只剩 `CLog3 (look.lut)` 与 `Converted (cube.lut)`（max 0..1），`lut_file_path()` 1= cube.lut。
+- 二选一条目（如 `Cubes written: Selected only / All 3`）不再单按即翻转，改为打开选项面板；仅 OFF/Off/None 开头或 IT_BOOL 才算开关（`menu.c: entry_is_bool`）。
+- 中文字库改用 微软雅黑 Bold 25px、阈值 120 重绘 28x28 点阵，笔画连续不再断触（字表 153/156 未变）。
+- 图标扩充到 19 枚：新增 curve/file/refresh/grain/button/gear/info/eye/chart/frame/dot；`mui_icon_for` 覆盖 Overlay/Movie/Film 下所有核心与模块条目，未知条目落到 dot，行首图标列不再空缺。
+- 卡包 LUT 目录剩：8700V2.CUBE / IWLTBAP8700.CUBE / look.cube / look.lut。

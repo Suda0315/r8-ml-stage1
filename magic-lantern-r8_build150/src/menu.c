@@ -168,7 +168,18 @@ extern void CancelDateTimer();
     IS_ML_PTR((entry)->priv) &&                                 \
     !uses_caret_editing(entry))
 
-#define IS_BOOL(entry) (((entry)->max - (entry)->min == 1 && IS_ML_PTR((entry)->priv)) || (entry->icon_type == IT_BOOL))
+/* v6: two-value entries count as a switch only when they really are on/off style
+ * (no choices, or OFF/Off/None as the first choice).  Other 2-option lists
+ * ("Selected only / All 3", "CLog3 / Converted") open the choice panel like
+ * any longer list instead of flipping on a single press. */
+static int entry_is_bool(struct menu_entry * entry)
+{
+    if (entry->icon_type == IT_BOOL) return 1;
+    if (entry->max - entry->min != 1 || !IS_ML_PTR(entry->priv)) return 0;
+    const char * c = entry->choices ? entry->choices[0] : 0;
+    return !c || streq(c, "OFF") || streq(c, "Off") || streq(c, "None");
+}
+#define IS_BOOL(entry) entry_is_bool(entry)
 #define IS_ACTION(entry) ((entry)->icon_type == IT_ACTION || (entry)->icon_type == IT_SUBMENU)
 #define SHOULD_USE_EDIT_MODE(entry) (!IS_BOOL(entry) && !IS_ACTION(entry))
 

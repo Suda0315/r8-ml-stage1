@@ -126,15 +126,42 @@ static const uint32_t mui_schemes[MUI_NSCHEMES][MUI_NCOLORS] = {
 #define MUI_PND "ML/SETTINGS/MENUUI.PND"
 
 /* ---- menu icons (ml_icons.h): one 24px glyph per key row, fixed column ---- */
+/* v6: every row gets an icon; unknown names fall back to a small dot so the column never looks broken */
 static int mui_icon_for(const char * name)
 {
-    if (!name) return 0;
-    if (strstr(name, "Battery")) return ML_ICON_BATT;
+    if (!name) return ML_ICON_DOT;
+    if (strstr(name, "Preset Looks") || strstr(name, "Colour Wheel")) return ML_ICON_FILTER;
+    if (strstr(name, "Log curve") || strstr(name, "Gradual Exposure") || strstr(name, "Expo. Override"))
+        return ML_ICON_CURVE;
+    if (strstr(name, "LUT file") || strstr(name, "Folder") || strstr(name, "Save") ||
+        strstr(name, "Load") || strstr(name, "Backup") || strstr(name, "Bake"))
+        return ML_ICON_FILE;
+    if (strstr(name, "Rescan") || strstr(name, "Convert") || strstr(name, "Revert") ||
+        strstr(name, "Reload") || strstr(name, "Restart"))
+        return ML_ICON_REFRESH;
+    if (strstr(name, "Apply")) return ML_ICON_OK;
+    if (strstr(name, "Status") || strstr(name, "notify") || strstr(name, "Show Overlay FPS"))
+        return ML_ICON_INFO;
+    if (strstr(name, "Cubes written")) return ML_ICON_LUT;
     if (strstr(name, "LUT")) return ML_ICON_LUT;
-    if (strstr(name, "Film") || strstr(name, "FILM")) return ML_ICON_FILM;
+    if (strstr(name, "Grain") || strstr(name, "Halation")) return ML_ICON_GRAIN;
+    if (strstr(name, "button") || strstr(name, "Button") || strstr(name, "REC key")) return ML_ICON_BUTTON;
+    if (strstr(name, "Battery")) return ML_ICON_BATT;
     if (strstr(name, "WB") || strstr(name, "Kelvin")) return ML_ICON_WB;
-    if (strstr(name, "Colour Wheel") || strstr(name, "Preset Looks")) return ML_ICON_FILTER;
-    return 0;
+    if (strstr(name, "Film") || strstr(name, "FILM") || strstr(name, "Movie Record")) return ML_ICON_FILM;
+    if (strstr(name, "Look")) return ML_ICON_FILM;
+    if (strstr(name, "Zebra") || strstr(name, "ML Info Bars") || strstr(name, "Frame")) return ML_ICON_FRAME;
+    if (strstr(name, "Histogram") || strstr(name, "Waveform") || strstr(name, "Level Indicator"))
+        return ML_ICON_CHART;
+    if (strstr(name, "Global Draw") || strstr(name, "Focus Peak") || strstr(name, "Magic Zoom") ||
+        strstr(name, "Ghost image") || strstr(name, "Force LiveView"))
+        return ML_ICON_EYE;
+    if (strstr(name, "Spotmeter") || strstr(name, "Spot Position") || strstr(name, "Position"))
+        return ML_ICON_DOT;
+    if (strstr(name, "Menu style") || strstr(name, "Menu colours") || strstr(name, "Advanced") ||
+        strstr(name, "Debug") || strstr(name, "Tweaks"))
+        return ML_ICON_GEAR;
+    return ML_ICON_DOT;
 }
 
 static int mui_tab_icon(const char * name)

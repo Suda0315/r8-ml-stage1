@@ -55,17 +55,14 @@ extern int mmu_reserve_pages_for_patches(const struct patch *patches, uint32_t c
 #define LUT_FILE_CVT    "ML/LUT/cube.lut"    /* output of "Convert .cube -> .lut" */
 #define LUT_LOG         "ML/LOGS/LVLUT.LOG"
 
-/* Which .lut to apply (see scripts/clog2_make.py for the CLog2 one):
- *   0 = ML/LUT/look.lut   (creative look on top of Canon's cube)
- *   1 = ML/LUT/clog2.lut  (re-encode CLog3 to CLog2; record then grade as CLog2)
- * The R8 firmware has no Canon Log 2 at all - the whole ROM only contains
- * "CLog3" (0xE04FA6BB) - so CLog2 here is a transform of the CLog3 stream. */
+/* Which .lut to apply:
+ *   0 = ML/LUT/look.lut   (creative look on top of Canon's cube, CLog3)
+ *   1 = ML/LUT/cube.lut   (output of "Convert .cube -> cube.lut") */
 static CONFIG_INT("lvlut.file", lut_file_sel, 0);
 
 static const char *lut_file_path(void)
 {
-    if (lut_file_sel == 2) return LUT_FILE_CVT;
-    return lut_file_sel == 1 ? LUT_FILE_CLOG2 : LUT_FILE_LOOK;
+    return lut_file_sel == 1 ? LUT_FILE_CVT : LUT_FILE_LOOK;
 }
 
 /* ---- .cube picker: list the .cube files in ML/LUT so the camera can choose ---- */
@@ -199,7 +196,6 @@ static void lut_rescan_cubes_priv(void *priv, int delta)
  * fixed name; CLog3 uses the picked file, else ML/LUT/look.cube. */
 static const char *lut_cube_path(void)
 {
-    if (lut_file_sel == 1) return "ML/LUT/clog2.cube";
     if (lut_cube_idx >= 0 && lut_cube_idx < cube_count) return cube_path[lut_cube_idx];
     return "ML/LUT/look.cube";
 }
@@ -1071,49 +1067,6 @@ static void lut_tone_status_priv(void *priv, int delta)
               (int)lut_tone_table[TONE_BYTES - 1u]);
 }
 
-static struct menu_entry log2_menu[] = {
-    {
-        .name   = "CLog2 profile",
-        .select = menu_open_submenu,
-        .submenu_width = 700,
-        .help   = "Canon Log 2 for the R8, where Canons firmware has none.",
-        .children = (struct menu_entry[]) {
-            {
-                .name   = "Status",
-                .select = lut_tone_status_priv,
-                .help   = "Profile source (embedded / SD), target address, applied or not.",
-            },
-            {
-                .name   = "Apply profile",
-                .select = lut_tone_apply_priv,
-                .help   = "Write the 2048-byte CLog2 tone table to lvlut.tone.addr.",
-                .help2  = "Uses ML/LUT/clog2.prof if valid, else the copy embedded in "
-                          "this module. Correct layer for a log curve (1D tone), not the "
-                          "25^3 colour cube.",
-            },
-            {
-                .name   = "Revert profile",
-                .select = lut_tone_revert_priv,
-                .help   = "Restore the 2048 bytes saved by the previous apply.",
-            },
-            {
-                .name   = "Target address",
-                .priv   = &lut_tone_addr,
-                .min    = 0,
-                .max    = 0x7FFFFFFF,
-                .help   = "RAM address of Canons 1D tone table (lvlut.tone.addr).",
-                .help2  = "Run ogprobe 'CLog 1D tone table scan' on the body and paste "
-                          "the HIT address here.",
-            },
-            MENU_EOL,
-        },
-    },
-    /* NO top-level MENU_EOL here: menu_add() only strips the terminator while
-     * the target menu is still empty (menu.c checks `if (!head) count--`), so a
-     * second registration into an already-populated tab would assert on it.
-     * Same convention as every other module in this tree. */
-};
-
 static struct menu_entry lut_menu[] = {
     {
         .name   = "Realtime 3D LUT",
@@ -1125,18 +1078,17 @@ static struct menu_entry lut_menu[] = {
                 .name    = "Log curve",
                 .priv    = &lut_file_sel,
                 .min     = 0,
-                .max     = 2,
-                .choices = (const char *[]) { "CLog3 (look.*)", "CLog2 (clog2.*)", "Converted (cube.lut)" },
-                .help    = "Which .lut / .cube the Apply actions use.",
-                .help2   = "CLog2 = CLog3 stream re-encoded to Canon Log 2 "
-                           "(the R8 firmware has no CLog2 of its own); "
-                           "generate it with scripts/clog2_make.py.",
+                .max     = 1,
+                .choices = (const char *[]) { "CLog3 (look.lut)", "Converted (cube.lut)" },
+                .help    = "Which .lut the Apply selected .lut action uses.",
+                .help2   = "CLog3: ML/LUT/look.lut. Converted: ML/LUT/cube.lut, "
+                           "made by Convert .cube -> cube.lut.",
             },
             {
                 .name   = "Apply selected .lut",
                 .select = lut_apply_priv,
                 .help   = "Write the generated cube over the selected stock cube.",
-                .help2  = "File is ML/LUT/look.lut or ML/LUT/clog2.lut (see Log curve).",
+                .help2  = "File is ML/LUT/look.lut (CLog3) or ML/LUT/cube.lut (Converted).",
             },
             {
                 .name    = "LUT file (.cube)",
@@ -1229,7 +1181,6 @@ static unsigned int lut_init(void)
     uint32_t sz = 0;
 
     /* Register menus only - no malloc, no task_create here. */
-    menu_add("Movie", log2_menu, COUNT(log2_menu));
     menu_add("Movie", lut_menu, COUNT(lut_menu));
     lut_boot_work_pending = 1;
     lut_boot_ticks = 0;

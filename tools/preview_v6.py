@@ -44,7 +44,7 @@ def draw_icon(img, x, y, icon_id, color):
                     px[x + cx, y + row] = col
 
 def font(sz):
-    return ImageFont.truetype('C:/Windows/Fonts/simhei.ttf', sz)
+    return ImageFont.truetype('C:/Windows/Fonts/msyhbd.ttc', sz)
 
 F23 = font(23)
 F28 = font(28)

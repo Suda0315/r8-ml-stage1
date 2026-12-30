@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate src/ml_icons.h: 8 monochrome 24x24 1bpp icons for the ML menu.
+"""Generate src/ml_icons.h: monochrome 24x24 1bpp icons for the ML menu.
 
 Rasterises simple geometric shapes (same shapes as the design mock) into a
 24x24 bitmap, 3 bytes per row, MSB first.  Run from anywhere:
@@ -8,6 +8,7 @@ Rasterises simple geometric shapes (same shapes as the design mock) into a
 
 Writes ../magic-lantern-r8_build150/src/ml_icons.h and prints an ASCII preview.
 """
+import math
 import os
 
 W = H = 24
@@ -126,6 +127,141 @@ def icon_fail():
     return p
 
 
+def icon_curve():
+    p = set()
+    seg(p, 4.0, 3.5, 4.0, 20.0, 1.0)
+    seg(p, 4.0, 20.0, 20.5, 20.0, 1.0)
+    seg(p, 5.5, 16.8, 8.5, 14.2, 1.1)
+    seg(p, 8.5, 14.2, 11.5, 10.6, 1.1)
+    seg(p, 11.5, 10.6, 15.0, 8.4, 1.1)
+    seg(p, 15.0, 8.4, 19.0, 7.4, 1.1)
+    return p
+
+
+def icon_file():
+    p = set()
+    seg(p, 6.0, 3.0, 13.0, 3.0, 1.0)
+    seg(p, 13.0, 3.0, 18.0, 8.0, 1.0)
+    seg(p, 18.0, 8.0, 18.0, 21.0, 1.0)
+    seg(p, 18.0, 21.0, 6.0, 21.0, 1.0)
+    seg(p, 6.0, 21.0, 6.0, 3.0, 1.0)
+    seg(p, 13.0, 3.0, 13.0, 8.0, 0.9)
+    seg(p, 13.0, 8.0, 18.0, 8.0, 0.9)
+    seg(p, 9.0, 12.0, 15.0, 12.0, 0.9)
+    seg(p, 9.0, 15.5, 15.0, 15.5, 0.9)
+    seg(p, 9.0, 18.5, 13.0, 18.5, 0.9)
+    return p
+
+
+def _arc(p, cx, cy, r, a0, a1, w=1.0):
+    for y in range(H):
+        for x in range(W):
+            dx, dy = x + 0.5 - cx, y + 0.5 - cy
+            d = (dx * dx + dy * dy) ** 0.5
+            if abs(d - r) > w:
+                continue
+            a = math.degrees(math.atan2(dy, dx)) % 360.0
+            if a0 <= a1:
+                ok = a0 <= a <= a1
+            else:
+                ok = a >= a0 or a <= a1
+            if ok:
+                p.add((x, y))
+
+
+def icon_refresh():
+    p = set()
+    _arc(p, 12.0, 12.0, 6.6, 300.0, 200.0, 1.0)
+    # arrow head at the 200-degree end (pointing clockwise)
+    tip = (12.0 + 6.6 * math.cos(math.radians(200)), 12.0 + 6.6 * math.sin(math.radians(200)))
+    seg(p, tip[0], tip[1], tip[0] + 1.2, tip[1] - 4.4, 1.1)
+    seg(p, tip[0], tip[1], tip[0] + 4.4, tip[1] - 1.2, 1.1)
+    return p
+
+
+def icon_grain():
+    p = set()
+    dots = [(7.0, 6.5, 1.3), (12.5, 4.5, 1.1), (17.5, 8.0, 1.4),
+            (5.5, 12.5, 1.1), (11.0, 11.5, 1.5), (17.0, 13.5, 1.1),
+            (8.0, 17.5, 1.4), (13.5, 18.0, 1.1), (18.5, 18.5, 1.3)]
+    for cx, cy, r in dots:
+        circle(p, cx, cy, r, 0.5, fill=True)
+    return p
+
+
+def icon_button():
+    p = set()
+    seg(p, 7.0, 7.0, 17.0, 7.0, 1.0)
+    seg(p, 7.0, 17.0, 17.0, 17.0, 1.0)
+    seg(p, 5.0, 9.0, 5.0, 15.0, 1.0)
+    seg(p, 19.0, 9.0, 19.0, 15.0, 1.0)
+    seg(p, 5.0, 9.0, 7.0, 7.0, 1.0)
+    seg(p, 17.0, 7.0, 19.0, 9.0, 1.0)
+    seg(p, 19.0, 15.0, 17.0, 17.0, 1.0)
+    seg(p, 7.0, 17.0, 5.0, 15.0, 1.0)
+    circle(p, 12.0, 12.0, 1.9, 0.5, fill=True)
+    return p
+
+
+def icon_gear():
+    p = set()
+    circle(p, 12.0, 12.0, 5.6, 1.2)
+    circle(p, 12.0, 12.0, 2.2, 0.8)
+    for i in range(8):
+        a = math.radians(i * 45.0)
+        seg(p, 12 + 6.6 * math.cos(a), 12 + 6.6 * math.sin(a),
+            12 + 8.8 * math.cos(a), 12 + 8.8 * math.sin(a), 0.9)
+    return p
+
+
+def icon_info():
+    p = set()
+    circle(p, 12.0, 12.0, 8.2, 1.3)
+    circle(p, 12.0, 7.6, 1.2, 0.5, fill=True)
+    seg(p, 12.0, 10.8, 12.0, 17.2, 1.1)
+    return p
+
+
+def icon_eye():
+    p = set()
+    for y in range(H):
+        for x in range(W):
+            u = (x + 0.5 - 12.0) / 10.0
+            v = (y + 0.5 - 12.0) / 5.8
+            d = (u * u + v * v) ** 0.5
+            if abs(d - 1.0) < 0.085:
+                p.add((x, y))
+    circle(p, 12.0, 12.0, 2.4, 0.5, fill=True)
+    return p
+
+
+def icon_chart():
+    p = set()
+    seg(p, 3.0, 20.5, 21.0, 20.5, 1.0)
+    seg(p, 4.0, 3.5, 4.0, 20.5, 1.0)
+    rect_fill(p, 6.0, 13.5, 8.5, 20.0)
+    rect_fill(p, 10.5, 9.0, 13.0, 20.0)
+    rect_fill(p, 15.0, 5.5, 17.5, 20.0)
+    return p
+
+
+def icon_frame():
+    p = set()
+    seg(p, 5.0, 5.0, 19.0, 5.0, 1.0)
+    seg(p, 5.0, 19.0, 19.0, 19.0, 1.0)
+    seg(p, 5.0, 5.0, 5.0, 19.0, 1.0)
+    seg(p, 19.0, 5.0, 19.0, 19.0, 1.0)
+    rect_fill(p, 5.0, 5.0, 19.0, 7.0)
+    rect_fill(p, 5.0, 17.0, 19.0, 19.0)
+    return p
+
+
+def icon_dot():
+    p = set()
+    circle(p, 12.0, 12.0, 2.6, 0.5, fill=True)
+    return p
+
+
 ICONS = [
     ("ML_ICON_FILM", "film", icon_film),
     ("ML_ICON_FILTER", "filter", icon_filter),
@@ -135,6 +271,17 @@ ICONS = [
     ("ML_ICON_OK", "ok", icon_ok),
     ("ML_ICON_WAIT", "wait", icon_wait),
     ("ML_ICON_FAIL", "fail", icon_fail),
+    ("ML_ICON_CURVE", "curve", icon_curve),
+    ("ML_ICON_FILE", "file", icon_file),
+    ("ML_ICON_REFRESH", "refresh", icon_refresh),
+    ("ML_ICON_GRAIN", "grain", icon_grain),
+    ("ML_ICON_BUTTON", "button", icon_button),
+    ("ML_ICON_GEAR", "gear", icon_gear),
+    ("ML_ICON_INFO", "info", icon_info),
+    ("ML_ICON_EYE", "eye", icon_eye),
+    ("ML_ICON_CHART", "chart", icon_chart),
+    ("ML_ICON_FRAME", "frame", icon_frame),
+    ("ML_ICON_DOT", "dot", icon_dot),
 ]
 
 
