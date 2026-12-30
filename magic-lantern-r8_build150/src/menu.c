@@ -40,6 +40,7 @@
 #include "lvinfo.h"
 #include "powersave.h"
 #include "ml_i18n_lookup.h"
+#include "ml_icons.h"
 
 #define CONFIG_MENU_ICONS
 //~ #define CONFIG_MENU_DIM_HACKS

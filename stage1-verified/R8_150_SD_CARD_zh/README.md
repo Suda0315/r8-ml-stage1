@@ -4,9 +4,10 @@
 
 ## 变化
 
-- `autoexec.bin` 323,584 B（XOR=0，footer `E12FFF13` 一致）
+- `autoexec.bin` 326,016 B（XOR=0，footer `E12FFF13` 一致）
   - `src/rbf_font.c`：1 字节伪编码 CJK 渲染，28×28 黑体点阵内嵌 core
   - `src/menu.c`：`info->name` / `info->value` / `pickbox_string` / `print_help_line` 接入显示映射，未命中保留英文兜底
+  - `src/ml_icons.h` + `src/menu_sidebar_r.c`：侧栏菜单行首 24px 单色图标（8 枚：胶片/滤镜/LUT/电量/白平衡/勾/沙漏/叉），tab 与顶栏标题中文；行文字统一右移 30px 留图标栏
 - 4 个 `.mo` 全部用同一套 `R8_150.sym` 重编，95 个未定义符号缺失 0
 - `fsgui.mo`：画幅比例 / 胶片模拟·工具 标题、底部操作提示与 2 个工具标签中文化；`looks.mo` 状态值（等待/失败/未应用）直接中文
 - 85 组中文显示映射（151 字），覆盖顶层菜单、通用开关值、位置与 LUT 选项、4 模块菜单项及主要提示语
@@ -44,3 +45,11 @@
 ## 回滚
 
 `stage1-verified/R8_150_SD_CARD_bootfix`（7 模块原版）与 `stage1-verified/R8_150_SD_CARD_minimal`（4 模块英文版）均保留。
+
+## v6 顶部标签栏 + 卡片列表（menu_style = 1，Sidebar 默认样式）
+- tab 从左侧竖栏改为顶部一行（60px 高）：图标 + 中文名 + 选中项琥珀橙下划线；未选中灰色。
+- 列表区域改为圆角卡片（x 18..702，y 80..412，8px 圆角 + 1px 描边），一屏 6 行。
+- 选中行：浅一档灰底圆角块 + 左侧 3px 琥珀橙竖条；值保持琥珀橙，OFF/不可用为灰色。
+- 面包屑行（y 54）：左侧 `胶片 > 胶片架`，右侧分页 `2/4` 与 `MENU 返回` 提示（仅子菜单内显示）。
+- 只改 `src/menu_sidebar_r.c` 的坐标与绘制；Touch(2)/Canon(3)/Classic(0) 样式未动。
+- 预览脚本 `tools/preview_v6.py` → `docs/ui_v6_preview.png`（近似渲染，仅供对照）。

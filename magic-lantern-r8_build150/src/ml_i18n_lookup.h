@@ -38,6 +38,7 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Enable")) return CN_ENABLE;
     if (streq(en, "Disable")) return CN_DISABLE;
     if (streq(en, "Default")) return CN_DEFAULT;
+    if (streq(en, "Film")) return CN_FILM;
     if (streq(en, "Top-Right")) return CN_TOP_RIGHT;
     if (streq(en, "Top-Left")) return CN_TOP_LEFT;
     if (streq(en, "Bottom-Right")) return CN_BOTTOM_RIGHT;
@@ -90,6 +91,7 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Reading the folder ...")) return CN_READING_THE_FOLDER;
     if (streq(en, "The first time takes a few seconds.")) return CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS;
     if (streq(en, "Copy .cube or Lightroom .xmp files to ML/LOOKS.")) return CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS;
+    if (streq(en, "MENU_BACK")) return CN_MENU_BACK;
     return en;
 }
 

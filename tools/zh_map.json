@@ -32,7 +32,8 @@
     "Manual": "手动",
     "Enable": "启用",
     "Disable": "停用",
-    "Default": "默认"
+    "Default": "默认",
+    "Film": "胶片"
   },
   "choice": {
     "OFF": "关",
@@ -91,5 +92,8 @@
     "Reading the folder ...": "读取文件夹 ...",
     "The first time takes a few seconds.": "首次需几秒",
     "Copy .cube or Lightroom .xmp files to ML/LOOKS.": "把.cube或.xmp放入 ML/LOOKS"
+  },
+  "hint": {
+    "MENU_BACK": "MENU 返回"
   }
 }

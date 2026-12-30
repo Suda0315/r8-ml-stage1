@@ -93,12 +93,19 @@ static const uint32_t mui_schemes[MUI_NSCHEMES][MUI_NCOLORS] = {
 #define MUI_C           (menu_style == 3)
 #define MUI_TOUCH_STYLE (MUI_T || MUI_C)
 #define MUI_SMOOTH      (MUI_T && menu_smooth)
-#define MUI_SB_W        (MUI_T ? 170 : 168) /* sidebar width */
-#define MUI_LIST_X      (MUI_SB_W + 16)
-#define MUI_LIST_R      (MUI_T ? 650 : 704) /* right edge of the row text area (Touch: of the switch) */
-#define MUI_HDR_H       (MUI_T ? 58 : 38)
+/* v6: Sidebar (style 1) draws a horizontal tab bar on top and the rows in a card; Touch/Canon unchanged */
+#define MUI_TOP         (menu_style == 1)
+#define MUI_TAB_TOP_H   (MUI_TOP ? 50 : 0)  /* horizontal tab bar height */
+#define MUI_CARD_X      (MUI_TOP ? 18 : 0)
+#define MUI_CARD_Y      (MUI_TOP ? 80 : 0)
+#define MUI_CARD_W      (MUI_TOP ? 684 : 0)
+#define MUI_CARD_H      (MUI_TOP ? 332 : 0)
+#define MUI_SB_W        (MUI_TOP ? 0 : (MUI_T ? 170 : 168)) /* sidebar width */
+#define MUI_LIST_X      (MUI_TOP ? 38 : MUI_SB_W + 16)
+#define MUI_LIST_R      (MUI_TOP ? 686 : (MUI_T ? 650 : 704)) /* right edge of the row text area (Touch: of the switch) */
+#define MUI_HDR_H       (MUI_TOP ? 84 : (MUI_T ? 58 : 38))
 #define MUI_ROW_H       (MUI_T ? 73 : 54)   /* name (28 px font) + value (23 px font) */
-#define MUI_ROWS        (MUI_T ? 5 : 7)
+#define MUI_ROWS        (MUI_TOP ? 6 : (MUI_T ? 5 : 7))
 #define MUI_FOOT_Y      (MUI_T ? 424 : 422) /* full-width help area below this line */
 #define MUI_SW_W        (MUI_T ? 64 : 44)   /* on/off switch */
 #define MUI_SW_H        (MUI_T ? 34 : 24)
@@ -116,6 +123,27 @@ static const uint32_t mui_schemes[MUI_NSCHEMES][MUI_NCOLORS] = {
 #define MUI_OPTS        5                   /* choice panel rows shown */
 
 #define MUI_PND "ML/SETTINGS/MENUUI.PND"
+
+/* ---- menu icons (ml_icons.h): one 24px glyph per key row, fixed column ---- */
+static int mui_icon_for(const char * name)
+{
+    if (!name) return 0;
+    if (strstr(name, "Battery")) return ML_ICON_BATT;
+    if (strstr(name, "LUT")) return ML_ICON_LUT;
+    if (strstr(name, "Film") || strstr(name, "FILM")) return ML_ICON_FILM;
+    if (strstr(name, "WB") || strstr(name, "Kelvin")) return ML_ICON_WB;
+    if (strstr(name, "Colour Wheel") || strstr(name, "Preset Looks")) return ML_ICON_FILTER;
+    return 0;
+}
+
+static int mui_tab_icon(const char * name)
+{
+    if (!name) return 0;
+    if (strstr(name, "Overlay")) return ML_ICON_BATT;
+    if (strstr(name, "Movie")) return ML_ICON_LUT;
+    if (strstr(name, "Film")) return ML_ICON_FILM;
+    return 0;
+}
 
 static void mui_round(int x, int y, int w, int h, int around);
 
@@ -265,8 +293,58 @@ static int mui_tab_listed(struct menu * m)
     return !IS_SUBMENU(m) && (menu_has_visible_items(m) || m->selected);
 }
 
+/* v6 Sidebar style: tabs in one horizontal bar on top (icon + Chinese name + amber underline) */
+static void mui_draw_tabs_top(struct menu * root)
+{
+    bmp_fill(MUI_BG, 0, 0, 720, MUI_TAB_TOP_H);
+    draw_line(0, MUI_TAB_TOP_H - 1, 719, MUI_TAB_TOP_H - 1, MUI_LINE);
+
+    int n = 0, sel = 0;
+    for (struct menu * m = root; m; m = m->next)
+    {
+        if (!mui_tab_listed(m)) continue;
+        if (m->selected) sel = n;
+        n++;
+    }
+    if (!n) return;
+
+    int slotw = n <= 4 ? 176 : (720 - 40) / n;
+    int x0 = (720 - n * slotw) / 2;
+    if (x0 < 8) x0 = 8;
+
+    int i = 0;
+    for (struct menu * m = root; m; m = m->next)
+    {
+        if (!mui_tab_listed(m)) continue;
+        int fg = m->selected ? MUI_ACCENT : MUI_MUTED;
+        char buf[40];
+        int fnt = FONT(FONT_MED, fg, MUI_BG);
+        mui_clip(buf, sizeof(buf), fnt, ml_i18n_lookup(m->name), slotw - 40);
+        int ticon = mui_tab_icon(m->name);
+        int cw = (ticon ? ML_ICON_W + 8 : 0) + bmp_string_width(fnt, buf);
+        int cx = x0 + i * slotw + (slotw - cw) / 2;
+        if (cx < x0 + 4) cx = x0 + 4;
+        int ux = cx;
+        if (ticon)
+        {
+            ml_icon_draw(cx, (MUI_TAB_TOP_H - ML_ICON_H) / 2 - 2, ticon, fg);
+            cx += ML_ICON_W + 8;
+        }
+        bmp_printf(fnt, cx, (MUI_TAB_TOP_H - 4 - (int)font_med.height) / 2, "%s", buf);
+        if (m->selected)
+            bmp_fill(MUI_ACCENT, ux, MUI_TAB_TOP_H - 4, cw, 4);
+        i++;
+    }
+    (void) sel;
+}
+
 static void mui_draw_tabs(struct menu * root, int in_submenu)
 {
+    if (MUI_TOP)
+    {
+        mui_draw_tabs_top(root);
+        return;
+    }
     bmp_fill(MUI_SIDE, 0, 0, MUI_SB_W, MUI_FOOT_Y);
 
     int n = 0, sel = 0;
@@ -303,8 +381,11 @@ static void mui_draw_tabs(struct menu * root, int in_submenu)
             }
             char buf[40];
             int fnt = FONT(FONT_MED, fg, bg);
-            mui_clip(buf, sizeof(buf), fnt, m->name, MUI_SB_W - 28);
-            bmp_printf(fnt, 18, y + (th - (int)font_med.height) / 2, "%s", buf);
+            int ticon = mui_tab_icon(m->name);
+            if (ticon)
+                ml_icon_draw(10, y + (th - ML_ICON_H) / 2, ticon, fg);
+            mui_clip(buf, sizeof(buf), fnt, ml_i18n_lookup(m->name), MUI_SB_W - 44);
+            bmp_printf(fnt, 44, y + (th - (int)font_med.height) / 2, "%s", buf);
             y += th;
         }
         i++;
@@ -501,8 +582,11 @@ static void mui_draw_tabs_touch(struct menu * root, int in_submenu, struct mui_h
             }
             char buf[40];
             int fnt = FONT(FONT_MED_LARGE, fg, bg);
-            mui_clip(buf, sizeof(buf), fnt, m->name, MUI_SB_W - 44);
-            bmp_printf(fnt, 16, y + (th - name_h) / 2, "%s", buf);
+            int ticon = mui_tab_icon(m->name);
+            if (ticon)
+                ml_icon_draw(10, y + (th - ML_ICON_H) / 2, ticon, fg);
+            mui_clip(buf, sizeof(buf), fnt, ml_i18n_lookup(m->name), MUI_SB_W - 44 - 16);
+            bmp_printf(fnt, 44, y + (th - name_h) / 2, "%s", buf);
 
             hm->tab_m[hm->ntabs] = m;
             hm->tab_y[hm->ntabs] = y;
@@ -645,6 +729,32 @@ static void mui_round(int x, int y, int w, int h, int around)
     }
 }
 
+/* v6 Sidebar style: rounded card (8 px corners) that holds the rows */
+static const int8_t mui_rcut[8] = { 5, 3, 2, 1, 1, 0, 0, 0 };
+static void mui_card(int x, int y, int w, int h)
+{
+    bmp_fill(MUI_PANEL, x, y + 8, w, h - 16);
+    for (int i = 0; i < 8; i++)
+    {
+        int c = mui_rcut[i];
+        bmp_fill(MUI_PANEL, x + c, y + i, w - 2 * c, 1);
+        bmp_fill(MUI_PANEL, x + c, y + h - 1 - i, w - 2 * c, 1);
+    }
+    /* border */
+    draw_line(x, y + 8, x, y + h - 9, MUI_LINE);
+    draw_line(x + w - 1, y + 8, x + w - 1, y + h - 9, MUI_LINE);
+    draw_line(x + 5, y, x + w - 6, y, MUI_LINE);
+    draw_line(x + 5, y + h - 1, x + w - 6, y + h - 1, MUI_LINE);
+    for (int i = 0; i < 8; i++)
+    {
+        int c = mui_rcut[i];
+        bmp_fill(MUI_LINE, x + c, y + i, 1, 1);
+        bmp_fill(MUI_LINE, x + w - 1 - c, y + i, 1, 1);
+        bmp_fill(MUI_LINE, x + c, y + h - 1 - i, 1, 1);
+        bmp_fill(MUI_LINE, x + w - 1 - c, y + h - 1 - i, 1, 1);
+    }
+}
+
 /* Touch: - / + button while a number is edited in place */
 static void mui_pm_button(int x, int y, int w, int h, int plus)
 {
@@ -663,14 +773,26 @@ static int mui_draw_row(struct menu_entry * entry, struct menu_display_info * in
     int T = MUI_T;
     int sel = entry->selected;
     int bad = info->warning_level == MENU_WARN_NOT_WORKING;
-    int row_bg = sel ? MUI_SEL : MUI_BG;
+    int row_bg = sel ? MUI_SEL : (MUI_TOP ? MUI_PANEL : MUI_BG);
     int row_r = T ? 712 : 708;
     int flags = 0;
+    int icon_id = mui_icon_for(entry->name);
+    int lx = MUI_LIST_X + ML_ICON_ADV;
 
     if (sel)
     {
-        bmp_fill(MUI_SEL, MUI_SB_W + 6, y + 1, row_r - MUI_SB_W - 6, MUI_ROW_H - 2);
-        mui_round(MUI_SB_W + 6, y + 1, row_r - MUI_SB_W - 6, MUI_ROW_H - 2, MUI_BG);
+        if (MUI_TOP)
+        {
+            /* v6: lighter rounded row on the card + 3 px amber bar on the left */
+            bmp_fill(MUI_SEL, MUI_CARD_X + 8, y + 1, MUI_CARD_W - 16, MUI_ROW_H - 2);
+            mui_round(MUI_CARD_X + 8, y + 1, MUI_CARD_W - 16, MUI_ROW_H - 2, MUI_PANEL);
+            bmp_fill(MUI_ACCENT, MUI_CARD_X + 15, y + 9, 3, MUI_ROW_H - 18);
+        }
+        else
+        {
+            bmp_fill(MUI_SEL, MUI_SB_W + 6, y + 1, row_r - MUI_SB_W - 6, MUI_ROW_H - 2);
+            mui_round(MUI_SB_W + 6, y + 1, row_r - MUI_SB_W - 6, MUI_ROW_H - 2, MUI_BG);
+        }
     }
     else if (T)
     {
@@ -726,7 +848,7 @@ static int mui_draw_row(struct menu_entry * entry, struct menu_display_info * in
     char buf[MENU_MAX_NAME_LEN + MENU_MAX_VALUE_LEN + 8];
     int fnt_n = FONT(FONT_MED_LARGE, name_fg, row_bg);
     int fnt_v = FONT(FONT_MED, val_fg, row_bg);
-    int maxw = x_right - MUI_LIST_X;
+    int maxw = x_right - lx;
 
     /* value line: value, then right-side info if any */
     char val[MENU_MAX_VALUE_LEN + MENU_MAX_RINFO_LEN + 4];
@@ -738,8 +860,12 @@ static int mui_draw_row(struct menu_entry * entry, struct menu_display_info * in
     int name_h = fontspec_font(FONT_MED_LARGE)->height;
     int y_name = two_lines ? y + (T ? 8 : 2) : y + (MUI_ROW_H - name_h) / 2;
 
+    if (icon_id)
+        ml_icon_draw(MUI_LIST_X + 2, y + (MUI_ROW_H - ML_ICON_H) / 2, icon_id,
+                     sel ? MUI_ACCENT : bad ? MUI_DIM : MUI_MUTED);
+
     mui_clip(buf, sizeof(buf), fnt_n, info->name, maxw);
-    bmp_printf(fnt_n, MUI_LIST_X, y_name, "%s", buf);
+    bmp_printf(fnt_n, lx, y_name, "%s", buf);
 
     if (!two_lines)
         return flags;
@@ -755,8 +881,8 @@ static int mui_draw_row(struct menu_entry * entry, struct menu_display_info * in
         int pad_left = 8;
         if (editing_with_caret(entry) && caret_position >= (int)strlen(buf))
             pad_left += cw * (caret_position - (int)strlen(buf) + 1);
-        bmp_fill(MUI_ACCENT, MUI_LIST_X - 8, y_val - 1, MIN(vw + pad_left + 8, maxw + 8), font_med.height + 2);
-        int xv = MUI_LIST_X - 8 + pad_left;
+        bmp_fill(MUI_ACCENT, lx - 8, y_val - 1, MIN(vw + pad_left + 8, maxw + 8), font_med.height + 2);
+        int xv = lx - 8 + pad_left;
         bmp_printf(fnt_e, xv, y_val, "%s", buf);
         if (editing_with_caret(entry))
         {
@@ -776,7 +902,7 @@ static int mui_draw_row(struct menu_entry * entry, struct menu_display_info * in
     else
     {
         mui_clip(buf, sizeof(buf), fnt_v, val, maxw);
-        bmp_printf(fnt_v, MUI_LIST_X, y_val, "%s", buf);
+        bmp_printf(fnt_v, lx, y_val, "%s", buf);
     }
     return flags;
 }
@@ -813,25 +939,34 @@ static void mui_draw_header(struct menu * menu, struct menu * submenu, int count
     char hdr[80];
     struct menu * top = get_selected_toplevel_menu();
     if (submenu)
-        snprintf(hdr, sizeof(hdr), "%s > %s", top ? top->name : "", submenu->name);
+        snprintf(hdr, sizeof(hdr), "%s > %s", top ? ml_i18n_lookup(top->name) : "", ml_i18n_lookup(submenu->name));
     else
-        snprintf(hdr, sizeof(hdr), "%s", menu->name);
+        snprintf(hdr, sizeof(hdr), "%s", ml_i18n_lookup(menu->name));
     mui_upper(hdr);
 
     char buf[90];
     int fnt_h = FONT(FONT_MED, MUI_MUTED, MUI_BG);
-    int pos_w = 0;
-    int hdr_y = T ? (MUI_HDR_H - (int)font_med.height) / 2 : 8;
-    int hdr_r = T ? MUI_INFO_X - 14 : MUI_LIST_R;
+    int pos_w = 0, hint_w = 0;
+    int hdr_y = T ? (MUI_HDR_H - (int)font_med.height) / 2 : MUI_TOP ? 54 : 8;
+    int hdr_r = T ? MUI_INFO_X - 14 : MUI_TOP ? MUI_CARD_X + MUI_CARD_W - 8 : MUI_LIST_R;
+    int hdr_x = MUI_TOP ? MUI_LIST_X : T ? 0 : MUI_LIST_X + ML_ICON_ADV;
+    /* v6: while inside a submenu say how to go back */
+    if (MUI_TOP && submenu)
+    {
+        hint_w = bmp_string_width(fnt_h, CN_MENU_BACK);
+        bmp_printf(fnt_h, hdr_r - hint_w, hdr_y, "%s", CN_MENU_BACK);
+        hint_w += 18;
+    }
     if (count > MUI_ROWS)
     {
         char p[20];
         snprintf(p, sizeof(p), "%d/%d", pos, count);
         pos_w = bmp_string_width(fnt_h, p);
-        bmp_printf(fnt_h, hdr_r - pos_w, hdr_y, "%s", p);
+        bmp_printf(fnt_h, hdr_r - hint_w - pos_w, hdr_y, "%s", p);
+        pos_w += 18;
     }
-    mui_clip(buf, sizeof(buf), fnt_h, hdr, hdr_r - MUI_LIST_X - pos_w - 16);
-    bmp_printf(fnt_h, MUI_LIST_X, hdr_y, "%s", buf);
+    mui_clip(buf, sizeof(buf), fnt_h, hdr, hdr_r - hdr_x - pos_w - hint_w - 12);
+    bmp_printf(fnt_h, hdr_x, hdr_y, "%s", buf);
 
     if (T)
     {
@@ -1755,6 +1890,8 @@ static int mui_display(struct menu * root, struct menu * submenu)
     int pos = get_menu_selected_pos(menu);
     if (!T)
         mui_draw_header(menu, submenu, count, pos);
+    if (MUI_TOP)
+        mui_card(MUI_CARD_X, MUI_CARD_Y, MUI_CARD_W, MUI_CARD_H);
 
     /* scroll window (same field as Classic, so switching styles keeps the place) */
     int sp = menu->scroll_pos;
@@ -1828,7 +1965,7 @@ static int mui_display(struct menu * root, struct menu * submenu)
     t_rows = (uint32_t) get_us_clock() - t_rows;
     if (!drawn)
     {
-        int fnt = FONT(FONT_MED_LARGE, MUI_MUTED, MUI_BG);
+        int fnt = FONT(FONT_MED_LARGE, MUI_MUTED, MUI_TOP ? MUI_PANEL : MUI_BG);
         bmp_printf(fnt, MUI_LIST_X, MUI_HDR_H + 10, "%s", "(empty)");
     }
 

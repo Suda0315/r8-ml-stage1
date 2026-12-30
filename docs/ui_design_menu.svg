@@ -1,0 +1,41 @@
+<svg viewBox="0 0 680 480" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>R8 魔灯中文主菜单与状态条设计稿</title>
+<desc>模拟相机屏幕：取景上下两条极简状态条，中间是按垃圾桶键弹出的四项中文菜单，沿用琥珀橙细边框母版。</desc>
+<rect x="40" y="40" width="600" height="400" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+<rect x="48" y="48" width="584" height="384" rx="8" fill="var(--muted)"/>
+<path d="M48 140H632 M48 340H632 M280 48V432 M400 48V432" stroke="var(--border)" stroke-width="0.5" fill="none"/>
+<rect x="292" y="188" width="96" height="64" rx="2" fill="none" stroke="var(--viz-series-6)" stroke-width="1"/>
+<line x1="340" y1="180" x2="340" y2="260" stroke="var(--viz-series-6)" stroke-width="0.5" fill="none"/>
+<line x1="284" y1="220" x2="396" y2="220" stroke="var(--viz-series-6)" stroke-width="0.5" fill="none"/>
+<g class="c-gray">
+<rect x="48" y="48" width="584" height="28" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+<text x="62" y="66" font-size="12" font-weight="500" fill="var(--node-text)">C-Log3   ·   1/50   ·   F2.8   ·   ISO 800</text>
+<text x="618" y="66" font-size="12" font-weight="500" text-anchor="end" fill="var(--node-text)">电量 87%</text>
+</g>
+<rect x="140" y="104" width="400" height="272" rx="8" fill="var(--card)" stroke="var(--viz-series-6)" stroke-width="1"/>
+<g class="c-amber">
+<rect x="140" y="104" width="400" height="34" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+<text x="156" y="125" font-size="14" font-weight="500" fill="var(--node-text)">魔灯菜单</text>
+<text x="524" y="125" font-size="12" text-anchor="end" fill="var(--node-text)">01 / 04</text>
+</g>
+<g class="c-amber">
+<rect x="148" y="148" width="384" height="44" rx="6" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+<text x="164" y="175" font-size="14" font-weight="500" fill="var(--node-text)">胶片架</text>
+<text x="516" y="175" font-size="12" text-anchor="end" fill="var(--node-text)">LUNA_IN1</text>
+</g>
+<text x="164" y="223" font-size="14" fill="var(--foreground)">预设滤镜</text>
+<text x="516" y="223" font-size="12" text-anchor="end" fill="var(--muted-foreground)">7 个</text>
+<line x1="152" y1="240" x2="528" y2="240" stroke="var(--border)" stroke-width="0.5"/>
+<text x="164" y="269" font-size="14" fill="var(--foreground)">实时 LUT</text>
+<text x="516" y="269" font-size="12" text-anchor="end" fill="var(--muted-foreground)">C170</text>
+<line x1="152" y1="286" x2="528" y2="286" stroke="var(--border)" stroke-width="0.5"/>
+<text x="164" y="315" font-size="14" fill="var(--foreground)">关于</text>
+<text x="516" y="315" font-size="12" text-anchor="end" fill="var(--muted-foreground)">R8 · 1.5.0</text>
+<line x1="152" y1="334" x2="528" y2="334" stroke="var(--border)" stroke-width="0.5"/>
+<text x="164" y="356" font-size="12" fill="var(--muted-foreground)">拨轮 选择   ·   SET 进入   ·   垃圾桶 退出</text>
+<g class="c-gray">
+<rect x="48" y="404" width="584" height="28" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+<text x="62" y="422" font-size="12" font-weight="500" fill="var(--node-text)">胶片 LUNA_IN1   ·   LUT C170</text>
+<text x="618" y="422" font-size="12" text-anchor="end" fill="var(--node-text)">C-Log3 录制</text>
+</g>
+</svg>
