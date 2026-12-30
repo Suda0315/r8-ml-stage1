@@ -1,0 +1,64 @@
+# R8 魔灯 胶片 / 预设使用说明
+
+## 〇、怎么进魔灯菜单
+
+- 按机身的**垃圾桶 / 删除键**（TRASH，回放键旁边那个带垃圾桶图标的键），不是相机 MENU 键。
+- 必须在取景/拍照待机界面按（回放界面、佳能菜单里按没反应）。
+- 弹出的是魔灯菜单（半透明叠在取景上）：拨轮 / 方向键移动，SET 进入或确认，Q 或 MENU 返回，
+  再按垃圾桶 / 半按快门 / MENU 退出。
+- 前提：卡插好、开机后有魔灯启动（右上角出现电池百分比读数说明 ML 已跑起来）。
+
+## 一、这次导入的预设在哪看（5 个 LUNA + 2 个 KODAK）
+
+入口：相机魔灯菜单 → Film ▸ Preset Looks
+
+- 列表里显示的是 ML/LOOKS 下的 7 个文件：
+  LUNA_IN1 / LUNA_KND / LUNA_TB / LUNA_BK1 / LUNA_BK2 / KODAK250D / KODAK500T（.XMP 被省略）
+- 左右键 / 拨轮选择，按 SET 应用。
+- 第一次选会转换几秒（生成 ML/LOOKS/CACHE/<哈希>.BIN + .TXT，需要 ML/FILM 下至少有一个胶片 BIN 来借色调块），
+  转完立刻套到 User Def 1：取景、拍照 JPEG、非 C-Log3 短片马上变色。
+- 之后同一个预设再选是瞬时的（源文件没变就直接用缓存）。
+- 提示里若出现 "Left out: ..." 是说明该预设里这些项做不进颜色表：
+  masks（渐变蒙版）、grain 颗粒、clarity/纹理/去朦胧、vignette 暗角、WB tint。属正常。
+
+注意：**这些预设不会出现在胶片架（Film Shelf）里，也不会出现在取景下的胶片条里**，只能从
+Film ▸ Preset Looks 选。作者文档原话："Presets are not on the film shelf and not in the film bar."
+
+## 二、胶片架那 4 个是什么
+
+Film Shelf（Film ▸ Film Sim）只读 ML/FILM 里的 83,036 字节 BIN recipe（已存在的胶片配方），
+和本次导入的 XMP 是两套东西，互不影响。
+
+## 三、退出胶片 / 恢复
+
+- Film ▸ No Film：恢复应用胶片之前的 Picture Style 和相机白平衡。
+- 或关机重开不会恢复（User Def 1 是持久属性）；不需要了在相机照片风格里切回 Standard 即可。
+
+## 四、拍照胶片 与 视频实时 LUT 是两条路
+
+| 用途 | 模块 | 入口 | 吃什么 | 生效范围 |
+|---|---|---|---|---|
+| 拍照 / 普通短片胶片 | fsgui + looks | Film ▸ Film Sim / Film ▸ Preset Looks | ML/FILM 的 BIN；ML/LOOKS 的 XMP / 成品 cube | 取景、JPEG、非 C-Log3 视频；RAW/CR3 不动 |
+| C-Log3 视频实时 LUT | lvlut | Movie ▸ Realtime 3D LUT | ML/LUT 下任意 .cube（成品 Rec709 look），菜单 `LUT file (.cube)` 直接选 | 仅 C-Log3 开启时的取景 + 录制的 H.264/HEVC；重启还原 |
+
+### 实时 LUT 换文件（改过模块后不用拔卡改名）
+
+1. 把成品 look 的 `.cube` 直接丢进 `H://ML//LUT//`（原文件名即可）
+2. 相机：垃圾桶键 → `Movie ▸ Realtime 3D LUT ▸ LUT file (.cube)` → 拨轮选文件
+   （新拷进去的、开机后才放的，先点 `Rescan ML/LUT`）
+3. 点 `Apply .cube (convert here)`。旧 LUT 会自动先 Revert 再套新的，一步完成
+4. `Log curve` 保持 `CLog3 (look.*)`、`Cubes written` 保持 `All 3 (safe)`；必须在 C-Log3 录制状态下才看得到效果（拍照/待机取景不走这条路径）
+5. 卡上现有：`look.cube`（手搓 C170，默认）、`IWLTBAP8700.CUBE`（雾面）、`8700V2.CUBE`（8700-V2）
+
+## 五、卡上目录对照
+
+```
+H:\ML\LOOKS\        放 XMP / .cube（拍照预设，当前 7 个 XMP）
+H:\ML\LOOKS\CACHE\  转出来的胶片 BIN，可删
+H:\ML\FILM\         胶片架 recipe（83,036B BIN + REC 说明）
+H:\ML\LUT\          实时 LUT（look.cube / clog2.cube）
+H:\ML\LOGS\         FSGUI.LOG / LVLUT.LOG 等日志
+H:\ML\SETTINGS\     模块启用：looks.en / fsgui.en / lvlut.en ...
+```
+
+出错排查：把卡插读卡器，查看 H:\ML\LOGS\FSGUI.LOG 或 LOOKS 的错误提示（通常是格式不认 / 缺 ML/FILM 里的胶片）。

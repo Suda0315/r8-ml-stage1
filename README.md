@@ -1,0 +1,47 @@
+# Canon EOS R8（固件 1.5.0）魔灯 · Stage 1 已验证基线
+
+归档时间：2026-12-30
+来源：`C:\Users\Suda\WorkBuddy\2026-12-29-12-15-27`（2026-12-29 全天安装、排障与改造成果）
+
+## 现状
+
+- 上游：`DangLamTung/magic-lantern-r8_build150`，分支 `r8-boot-crash`，commit `df91ac2`
+- Err70 已修（自有栈 `task_create_own_stack`），真机开机可用
+- 已验证卡包：`stage1-verified/R8_150_SD_CARD_bootfix/`
+  - `autoexec.bin` 301,952 B（XOR == 0，footer `E12FFF13`）
+  - `ML/MODULES/` 32 个 `.mo`，`ML/SETTINGS/` 7 个 `.en`：`audiose batt_v fsgui looks lvlut mlv_lite ogate`
+  - `ML/FILM/` 3 个 83,036B 成品：`LUNA_IN1`(4800K)、`LUNA_BK1`(5200K)、`KODAK250D`(不改 WB)
+  - `ML/LUT/` 3 个 cube：`look.cube`(C170 默认)、`IWLTBAP8700.CUBE`、`8700V2.CUBE`
+- 本地改造：`modules/lvlut/lvlut.c`（+158/−4 行，Change-001），新增 `ML/LUT/*.cube` 文件选择器，真机已确认可用
+
+## 目录
+
+| 路径 | 说明 |
+|---|---|
+| `stage1-verified/R8_150_SD_CARD_bootfix/` | 最终可用卡包，直接 robocopy 到卡即可 |
+| `stage1-verified/docs/` | 交接文档、安装步骤、胶片使用说明、工作日志 |
+| `stage1-verified/tools/` | bootflag 脚本、XMP 转换脚本、LUNA 预设等小工具 |
+| `magic-lantern-r8_build150/` | 完整源码（含上游 git 历史 + 本地 `lvlut.c` 改动） |
+| `qemu-canon-r8-docs/` | 配套仓库的分析文档、脚本、工具（不含 QEMU 源码） |
+
+## 硬禁区
+
+- 不得建 `.en` 的模块：`crop_rec`、`edmac`、`mlv_snd`、`selftest`、`yolo`、`adtglog2`、`edmaclog`、`raw_twk`
+- `ogate` 与 `xpan_mmu` 互斥；`Open Gate` 与 `XPan`/`RAW` 不兼容
+- 卡根不得留 `EOSR8150.FIR`
+- 本地编的 core 必须与自己编的 `.mo` 配套，不能混用作者预编译版本
+- `ML/FILM` 至少留一个 83,036B `.BIN`，`looks` 首次转换 XMP 要借其色调块
+
+## 已知遗留
+
+- 偶发崩溃：`ASSERT nullptr at Prima::SensorDriverState.c:2841` / `ImgScheStateShootNormal.c:1350`，属作者 issue #50 第二类，尚未定位
+- 原生 C-Log2 拍摄、`.pf2`、`.pf3` 离线转 83k、中文菜单：均不可用/未做
+- RAW/CRX/CRM 无声音；`.CRM` 需作者 MLV App fork
+
+## 后续计划（Stage 2，待执行）
+
+1. 卡包层删除未启用/不可用的 25 个 `.mo`，不动核心 `autoexec.bin` 与 7 个启用模块
+2. 极简 UI：只做素材层（配色/图标/选中态 + 高频中文对照），不重写核心渲染
+3. 可选：一键拍摄预设，把胶片+LUT+WB 转换前置，缓解「导入滤镜马上拍会卡」
+
+> 注：源码目录内 `origin` 仍指向上游 `DangLamTung/...`，是本仓库的子目录而非本仓库 remote；归档时勿误推上游。

@@ -1,0 +1,43 @@
+Canon EOS R8 (固件 1.5.0) 魔灯安装步骤
+========================================
+
+来源：DangLamTung/magic-lantern-r8_build150 + qemu-canon-r8（官方仓库配套预编译卡目录）
+性质：非官方社区实验构建，非 Canon / 官方 Magic Lantern 发布；失保、有变砖风险，勿用于重要拍摄。
+
+【准备】
+1. 关机，取出 SD 卡，插电脑读卡器（USB 连相机无法写卡，EOS_DIGITAL 仅 MTP 挂载）。
+2. 先备份卡内全部照片/视频到电脑。
+3. 建议相机内格式化 SD 卡（FAT32）。
+
+【拷贝】
+把 R8_150_SD_CARD 内的全部内容拷到 SD 卡根目录，结果应为：
+  <SD>/autoexec.bin
+  <SD>/ML/MODULES/R8_150.sym + 25 个 .mo
+  <SD>/ML/FONTS/、CROPMKS/、LUT/、SOUNDS/、SETTINGS/、LOGS/ 等
+
+卡上不得出现：*.RUN、ML/MODULES/LOADING.LCK、CRASH*.LOG、ASSERT*.LOG（本交付已清理）。
+
+【默认启用的模块】（ML/SETTINGS/*.en，均为真机验证 ✅ 项）
+  batt_v（电量百分比）、xpan_mmu（原生 XPan/多画幅）、fsgui（胶片模拟/Film Shelf）、
+  lvlut（实时 3D LUT）、ogate（Open Gate 4K）、mlv_lite（RAW/CRX/CRM）、
+  audiose（自定义音效，作者默认启用）
+其余 .mo 已放入 MODULES 但未启用，可在相机 ML 菜单的 Modules 里按需打开。
+
+【切勿启用】
+  crop_rec、adtglog2、edmac、edmaclog、raw_twk、mlv_snd、selftest、yolo
+  （本交付未包含这些模块；任一链接失败会导致全部模块无法加载）
+
+【开机验证】
+1. 插回卡，开机。观察是否出现 ML 加载提示；按 MENU/INFO 查看 ML 菜单。
+2. 若 ML 不启动：确认机身固件=1.5.0、卡为 FAT32、autoexec.bin 在根目录、卡完全插到底。
+3. RAW video 设置不持久化：每次开机需在 Movie 菜单重新打开 RAW video。
+4. 重启会恢复所有 ROM/MMU 补丁（Open Gate / LUT / XPan）；配置文件与胶片配方保留。
+
+【回退/卸载】
+删除卡根目录 autoexec.bin 与整个 ML 文件夹（或直接在相机内格式化 SD 卡），即恢复原厂状态。
+
+【关键限制】
+- Open Gate 10-bit 50p 需冷启动；码率约 323 Mbit/s，建议 V60+ 卡；AF 变慢且可能拉风箱，建议手动对焦。
+- RAW/CRX/CRM 无声音；.CRM 需作者的 MLV App fork（分支 claude/crx-r8）打开，佳能官方软件不支持。
+- Open Gate 与 XPan、RAW 录制不兼容；不要组合使用。
+- 胶片模拟/Picture Style 只影响 JPEG、LiveView、非 log 视频，不影响 RAW/CRX。

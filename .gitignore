@@ -1,0 +1,9 @@
+# 大体积工具链与固件，仅保留本地
+.tools/
+.upstream_git_backup/
+*.zip
+*.FIR
+*.RUN
+LOADING.LCK
+CRASH*.LOG
+ASSERT*.LOG
