@@ -73,13 +73,13 @@ def main():
             d.rectangle([ux, 46, ux + cw - 1, 49], fill=rgb(C['accent']))
 
     # --- breadcrumb (y 54) ---
-    d.text((38, 54), '胶片', font=F23, fill=rgb(C['muted']))
+    d.text((38, 51), '胶片', font=F23, fill=rgb(C['muted']))
     hint = 'MENU 返回'
     hw = d.textlength(hint, font=F23)
-    d.text((694 - hw, 54), hint, font=F23, fill=rgb(C['muted']))
+    d.text((694 - hw, 51), hint, font=F23, fill=rgb(C['muted']))
 
     # --- card ---
-    cx0, cy0, cw_, ch = 18, 80, 684, 332
+    cx0, cy0, cw_, ch = 18, 82, 684, 332
     cut = [5, 3, 2, 1, 1, 0, 0, 0]
     d.rectangle([cx0, cy0 + 8, cx0 + cw_ - 1, cy0 + ch - 9], fill=rgb(C['panel']))
     for i, c in enumerate(cut):
@@ -101,7 +101,7 @@ def main():
             ('白平衡', '自动', 5),
             ('强度', '100%', 0)]
     for i, (name, val, icon) in enumerate(rows):
-        y = 84 + i * 54
+        y = 86 + i * 54
         sel = i == 0
         if sel:
             d.rounded_rectangle([26, y + 1, 26 + 668 - 1, y + 1 + 52 - 1], radius=3, fill=rgb(C['sel']))
@@ -114,9 +114,9 @@ def main():
         d.text((68, y + 2 + 28), val, font=F23, fill=rgb(vf))
 
     # --- footer ---
-    d.line([(0, 422), (719, 422)], fill=rgb(C['line']))
-    d.text((10, 427), 'Select a film look from the rack', font=F23, fill=rgb(C['text']))
-    d.text((10, 452), 'SET opens the rack, MENU goes back', font=F23, fill=rgb(C['muted']))
+    d.line([(0, 418), (719, 418)], fill=rgb(C['line']))
+    d.text((10, 420), 'Select a film look from the rack', font=F23, fill=rgb(C['text']))
+    d.text((10, 450), 'SET opens the rack, MENU goes back', font=F23, fill=rgb(C['muted']))
 
     out = os.path.join(REPO, 'docs', 'ui_v6_preview.png')
     img.save(out)

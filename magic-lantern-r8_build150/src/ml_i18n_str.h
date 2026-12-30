@@ -36,58 +36,58 @@
 #define CN_DISABLE "\xb9" "\x91"  /* 停用 */
 #define CN_DEFAULT "\xba" "\xbb"  /* 默认 */
 #define CN_FILM "\xbc" "\xbd"  /* 胶片 */
-#define CN_TOP_RIGHT "\xbe" "\xbf"  /* 右上 */
-#define CN_TOP_LEFT "\xc0" "\xbf"  /* 左上 */
-#define CN_BOTTOM_RIGHT "\xbe" "\xc1"  /* 右下 */
-#define CN_BOTTOM_LEFT "\xc0" "\xc1"  /* 左下 */
-#define CN_SELECTED_ONLY "\xc2" "\xc3" "\x9c"  /* 仅所选 */
-#define CN_ALL_3_SAFE "\xc4" "\xc5" "(" "\xc6" "\xc4" ")"  /* 全部(安全) */
-#define CN_CONVERTED_CUBE_LUT "\xc7" "\xc8" "\xc9" " (cube.lut)"  /* 转换后 (cube.lut) */
-#define CN_POSITION "\xca" "\x8f"  /* 位置 */
-#define CN_DEBUG_HEX "\xcb" "\xcc" "\x8c" "\x8d"  /* 进制调试 */
-#define CN_BATTERY_LP_E17 "\xb0" "\xcd" " % (LP-E17)"  /* 电量 % (LP-E17) */
-#define CN_FILM_SIM "\xbc" "\xbd" "\xce" "\xcf"  /* 胶片模拟 */
-#define CN_WB_KELVIN "\xd0" "\xb1" "\xd1" "\xd2" "\xa2" "\xd3"  /* 白平衡与色温 */
-#define CN_LIVEVIEW_FILM_BAR "\xd4" "\xd5" "\xbc" "\xbd" "\x95"  /* 取景胶片条 */
-#define CN_LIVEVIEW_FILM_PILL "\xbc" "\xbd" "\xd6" "\xd7"  /* 胶片标签 */
-#define CN_FILM_SHELF_BUTTON "\xbc" "\xbd" "\xd8" "\xd9" "\xda"  /* 胶片架按键 */
-#define CN_M_FN_BUTTON "M-Fn" "\xd9" "\xda"  /* M-Fn按键 */
-#define CN_COLOUR_WHEEL "\xa2" "\xdb"  /* 色轮 */
-#define CN_GRAIN_HALATION "\xdc" "\xdd" "\x82" "\xde"  /* 颗粒光晕 */
-#define CN_IN_SHUTTER_GRAIN_HALATION "\xdf" "\xe0" "\xdc" "\xdd"  /* 快门颗粒 */
-#define CN_GRAIN_LEVEL "\xdc" "\xdd" "\xe1" "\xe2"  /* 颗粒强度 */
-#define CN_HALATION_LEVEL "\x82" "\xde" "\xe1" "\xe2"  /* 光晕强度 */
+#define CN_HELP "\xbe" "\xbf"  /* 帮助 */
+#define CN_MODULES "\xc0" "\xc1"  /* 模块 */
+#define CN_SCRIPTS "\xc2" "\xc3"  /* 脚本 */
+#define CN_VRAM "\xa9" "\x99"  /* 显存 */
+#define CN_TOP_RIGHT "\xc4" "\xc5"  /* 右上 */
+#define CN_TOP_LEFT "\xc6" "\xc5"  /* 左上 */
+#define CN_BOTTOM_RIGHT "\xc4" "\xc7"  /* 右下 */
+#define CN_BOTTOM_LEFT "\xc6" "\xc7"  /* 左下 */
+#define CN_SELECTED_ONLY "\xc8" "\xc9" "\x9c"  /* 仅所选 */
+#define CN_ALL_3_SAFE "\xca" "\xcb" "(" "\xcc" "\xca" ")"  /* 全部(安全) */
+#define CN_CONVERTED_CUBE_LUT "\xcd" "\xce" "\xcf" " (cube.lut)"  /* 转换后 (cube.lut) */
+#define CN_POSITION "\xd0" "\x8f"  /* 位置 */
+#define CN_DEBUG_HEX "\xd1" "\xd2" "\x8c" "\x8d"  /* 进制调试 */
+#define CN_BATTERY_LP_E17 "\xb0" "\xd3" " % (LP-E17)"  /* 电量 % (LP-E17) */
+#define CN_FILM_SIM "\xbc" "\xbd" "\xc0" "\xd4"  /* 胶片模拟 */
+#define CN_WB_KELVIN "\xd5" "\xb1" "\xd6" "\xd7" "\xa2" "\xd8"  /* 白平衡与色温 */
+#define CN_LIVEVIEW_FILM_BAR "\xd9" "\xda" "\xbc" "\xbd" "\x95"  /* 取景胶片条 */
+#define CN_LIVEVIEW_FILM_PILL "\xbc" "\xbd" "\xdb" "\xdc"  /* 胶片标签 */
+#define CN_FILM_SHELF_BUTTON "\xbc" "\xbd" "\xdd" "\xde" "\xdf"  /* 胶片架按键 */
+#define CN_M_FN_BUTTON "M-Fn" "\xde" "\xdf"  /* M-Fn按键 */
+#define CN_COLOUR_WHEEL "\xa2" "\xe0"  /* 色轮 */
+#define CN_GRAIN_HALATION "\xe1" "\xe2" "\x82" "\xe3"  /* 颗粒光晕 */
+#define CN_IN_SHUTTER_GRAIN_HALATION "\xe4" "\xe5" "\xe1" "\xe2"  /* 快门颗粒 */
+#define CN_GRAIN_LEVEL "\xe1" "\xe2" "\xe6" "\xe7"  /* 颗粒强度 */
+#define CN_HALATION_LEVEL "\x82" "\xe3" "\xe6" "\xe7"  /* 光晕强度 */
 #define CN_NO_FILM "\xb6" "\xbc" "\xbd"  /* 无胶片 */
-#define CN_LOOK "\xe3" "\xe4"  /* 外观 */
-#define CN_RELOAD_ML_FILM_FROM_SD "\xe5" "\xe6" "\xbc" "\xbd" "\xe7"  /* 重载胶片库 */
-#define CN_RESET_WB_SHIFT_TO_0_0 "\xe5" "\x8f" "\xd0" "\xb1" "\xd1"  /* 重置白平衡 */
-#define CN_ASPECT_RATIO "\xe8" "\xe9" "\xea" "\xeb"  /* 画幅比例 */
-#define CN_FILM_SIM_TOOLS "\xbc" "\xbd" "\xce" "\xcf" " / " "\xec" "\xed"  /* 胶片模拟 / 工具 */
-#define CN_PRESET_LOOKS "\x9b" "\x8e" "\xee" "\xef"  /* 预设滤镜 */
-#define CN_REALTIME_3D_LUT "\xf0" "\xf1" "LUT"  /* 实时LUT */
-#define CN_LOG_CURVE "\x88" "\xa8" "\xf2" "\xf3"  /* 对数曲线 */
-#define CN_APPLY_SELECTED_LUT "\xf4" "\x91" "\xc3" "\x9c" ".lut"  /* 应用所选.lut */
-#define CN_LUT_FILE_CUBE "LUT" "\xf5" "\xf6" "(.cube)"  /* LUT文件(.cube) */
-#define CN_RESCAN_ML_LUT "\xe5" "\xf7" "LUT"  /* 重扫LUT */
-#define CN_APPLY_CUBE_CONVERT_HERE "\xf4" "\x91" ".cube(" "\xc7" "\xc8" ")"  /* 应用.cube(转换) */
-#define CN_CONVERT_CUBE_CUBE_LUT "\xc7" "\xc8" ".cube" "\xf8" ".lut"  /* 转换.cube为.lut */
-#define CN_CUBES_WRITTEN "\xf9" "\xfa" "\xa8" "\xcd"  /* 已写数量 */
-#define CN_REVERT_TO_STOCK_CUBE "\xfb" "\xfc" "\xba" "\xbb" "cube"  /* 恢复默认cube */
-#define CN_STATUS "\xfd" "\xfe"  /* 状态 */
-#define CN_CLOG2_PROFILE "CLog2" "\x9a" "\x8f"  /* CLog2配置 */
-#define CN_APPLY_PROFILE "\xf4" "\x91" "\x9a" "\x8f"  /* 应用配置 */
-#define CN_REVERT_PROFILE "\xfb" "\xfc" "\x9a" "\x8f"  /* 恢复配置 */
-#define CN_TARGET_ADDRESS "\xff" "\xd6" "\x7f" "\x01"  /* 目标地址 */
-#define CN_FSGUI_HINT "\xc0" "\xbe" "\x9c" "\x02" "   SET" "\x98" "\x99" "   Q" "\xa6" "\xc8" "   MENU" "\xb2" "\xb3"  /* 左右选择   SET保存   Q切换   MENU退出 */
-#define CN_FOLDER "\xf5" "\xf6" "\x03"  /* 文件夹 */
-#define CN_WAIT "\x04" "\x05"  /* 等待 */
-#define CN_FAILED "\x06" "\x07"  /* 失败 */
-#define CN_NOT_APPLIED "\x08" "\xf4" "\x91"  /* 未应用 */
-#define CN_TURN_ON_THE_MODULE_FSGUI_FILM_SIM_FIRST "\x0b" "\x0c" "\xb4" "\xb8" " fsgui " "\xbc" "\xbd" "\xce" "\xcf"  /* 请先开启 fsgui 胶片模拟 */
-#define CN_NOT_WHILE_RECORDING "\x0e" "\xcc" "\x0f" "\x10" "\x11" "\x91"  /* 录制中不可用 */
-#define CN_READING_THE_FOLDER "\x12" "\xd4" "\xf5" "\xf6" "\x03" " ..."  /* 读取文件夹 ... */
-#define CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS "\x13" "\x14" "\x15" "\x16" "\xaf"  /* 首次需几秒 */
-#define CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS "\x17" ".cube" "\x18" ".xmp" "\x19" "\x1a" " ML/LOOKS"  /* 把.cube或.xmp放入 ML/LOOKS */
-#define CN_MENU_BACK "MENU " "\x1b" "\x1c"  /* MENU 返回 */
+#define CN_LOOK "\xe8" "\xe9"  /* 外观 */
+#define CN_RELOAD_ML_FILM_FROM_SD "\xea" "\xeb" "\xbc" "\xbd" "\xec"  /* 重载胶片库 */
+#define CN_RESET_WB_SHIFT_TO_0_0 "\xea" "\x8f" "\xd5" "\xb1" "\xd6"  /* 重置白平衡 */
+#define CN_ASPECT_RATIO "\xed" "\xee" "\xef" "\xf0"  /* 画幅比例 */
+#define CN_FILM_SIM_TOOLS "\xbc" "\xbd" "\xc0" "\xd4" " / " "\xf1" "\xf2"  /* 胶片模拟 / 工具 */
+#define CN_PRESET_LOOKS "\x9b" "\x8e" "\xf3" "\xf4"  /* 预设滤镜 */
+#define CN_REALTIME_3D_LUT "\xf5" "\xf6" "LUT"  /* 实时LUT */
+#define CN_LOG_CURVE "\x88" "\xa8" "\xf7" "\xf8"  /* 对数曲线 */
+#define CN_APPLY_SELECTED_LUT "\xf9" "\x91" "\xc9" "\x9c" ".lut"  /* 应用所选.lut */
+#define CN_LUT_FILE_CUBE "LUT" "\xfa" "\xfb" "(.cube)"  /* LUT文件(.cube) */
+#define CN_RESCAN_ML_LUT "\xea" "\xfc" "LUT"  /* 重扫LUT */
+#define CN_APPLY_CUBE_CONVERT_HERE "\xf9" "\x91" ".cube(" "\xcd" "\xce" ")"  /* 应用.cube(转换) */
+#define CN_CONVERT_CUBE_CUBE_LUT "\xcd" "\xce" ".cube" "\xfd" ".lut"  /* 转换.cube为.lut */
+#define CN_CUBES_WRITTEN "\xfe" "\xff" "\xa8" "\xd3"  /* 已写数量 */
+#define CN_REVERT_TO_STOCK_CUBE "\x7f" "\x01" "\xba" "\xbb" "cube"  /* 恢复默认cube */
+#define CN_STATUS "\x02" "\x03"  /* 状态 */
+#define CN_FSGUI_HINT "\xc6" "\xc4" "\x9c" "\x04" "   SET" "\x98" "\x99" "   Q" "\xa6" "\xce" "   MENU" "\xb2" "\xb3"  /* 左右选择   SET保存   Q切换   MENU退出 */
+#define CN_FOLDER "\xfa" "\xfb" "\x05"  /* 文件夹 */
+#define CN_WAIT "\x06" "\x07"  /* 等待 */
+#define CN_FAILED "\x08" "\x0b"  /* 失败 */
+#define CN_NOT_APPLIED "\x0c" "\xf9" "\x91"  /* 未应用 */
+#define CN_TURN_ON_THE_MODULE_FSGUI_FILM_SIM_FIRST "\x0e" "\x0f" "\xb4" "\xb8" " fsgui " "\xbc" "\xbd" "\xc0" "\xd4"  /* 请先开启 fsgui 胶片模拟 */
+#define CN_NOT_WHILE_RECORDING "\x10" "\xd2" "\x11" "\x12" "\x13" "\x91"  /* 录制中不可用 */
+#define CN_READING_THE_FOLDER "\x14" "\xd9" "\xfa" "\xfb" "\x05" " ..."  /* 读取文件夹 ... */
+#define CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS "\x15" "\x16" "\x17" "\x18" "\xaf"  /* 首次需几秒 */
+#define CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS "\x19" ".cube" "\x1a" ".xmp" "\x1b" "\x1c" " ML/LOOKS"  /* 把.cube或.xmp放入 ML/LOOKS */
+#define CN_MENU_BACK "MENU " "\x1d" "\x1e"  /* MENU 返回 */
 
 #endif

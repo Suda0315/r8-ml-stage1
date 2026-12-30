@@ -1094,6 +1094,7 @@ static struct menu_entry lut_menu[] = {
                 .name    = "LUT file (.cube)",
                 .priv    = &lut_cube_idx,
                 .update  = lut_pick_update,
+                .icon_type = IT_DICE,   /* dynamic list: never auto-guess it as a switch */
                 .help    = "Pick the .cube that Apply .cube converts (files in ML/LUT).",
                 .help2   = "List is read when the camera starts; after copying a new "
                            "file to ML/LUT while it is on, use Rescan ML/LUT.",

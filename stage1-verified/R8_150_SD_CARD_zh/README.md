@@ -4,7 +4,7 @@
 
 ## 变化
 
-- `autoexec.bin` 328,128 B（XOR=0，footer `E12FFF13` 一致）
+- `autoexec.bin` 328,448 B（XOR=0，footer `E12FFF13` 一致）
   - `src/rbf_font.c`：1 字节伪编码 CJK 渲染，28×28 黑体点阵内嵌 core
   - `src/menu.c`：`info->name` / `info->value` / `pickbox_string` / `print_help_line` 接入显示映射，未命中保留英文兜底
   - `src/ml_icons.h` + `src/menu_sidebar_r.c`：侧栏菜单行首 24px 单色图标（8 枚：胶片/滤镜/LUT/电量/白平衡/勾/沙漏/叉），tab 与顶栏标题中文；行文字统一右移 30px 留图标栏
@@ -62,3 +62,9 @@
 - 中文字库改用 微软雅黑 Bold 25px、阈值 120 重绘 28x28 点阵，笔画连续不再断触（字表 153/156 未变）。
 - 图标扩充到 19 枚：新增 curve/file/refresh/grain/button/gear/info/eye/chart/frame/dot；`mui_icon_for` 覆盖 Overlay/Movie/Film 下所有核心与模块条目，未知条目落到 dot，行首图标列不再空缺。
 - 卡包 LUT 目录剩：8700V2.CUBE / IWLTBAP8700.CUBE / look.cube / look.lut。
+
+## v8 修复 LUT 文件选项面板 / 顶部所有 tab 图标 / 竖向排版
+- LUT 文件(.cube) 单击直接翻转的根因：menu_add 时 `entry_guess_icon_type` 在动态条目 min==max==0 时把它猜成 IT_BOOL 并固化。现在 `menu.c` 对带 update 的动态条目保留 IT_AUTO，`lvlut.c` 给该行显式 `.icon_type = IT_DICE`；SET 进入面板列出 ML/LUT 里所有 .cube。
+- 顶部 tab 图标补全：Overlay 眼睛 / Movie Tweaks 齿轮 / Movie 立方 / Film 胶卷 / Audio 柱状 / Expo 太阳 / Prefs 齿轮 / Modules 滤镜 / Scripts 文档 / VRAM 柱状 / Help 信息 / Debug 齿轮，未知 tab 兜底圆点；超过 7 个 tab 自动窗口滚动（左右三角提示）。
+- 排版：面包屑 y=51（28px 字底 79，卡片上沿 82 不再压字）；卡片 y=82..414；行起点 86，6 行到 410；底栏分隔线 418，两行帮助 420/450..478，第二行不再被屏幕底截断。
+- 中文映射：删除已移除的 CLog2 四条旧翻译腾出字位，新增 Help 帮助 / Modules 模块 / Scripts 脚本 / VRAM 显存；字库 155/156。

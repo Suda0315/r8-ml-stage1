@@ -33,7 +33,11 @@
     "Enable": "启用",
     "Disable": "停用",
     "Default": "默认",
-    "Film": "胶片"
+    "Film": "胶片",
+    "Help": "帮助",
+    "Modules": "模块",
+    "Scripts": "脚本",
+    "VRAM": "显存"
   },
   "choice": {
     "OFF": "关",
@@ -78,10 +82,6 @@
     "Cubes written": "已写数量",
     "Revert to stock cube": "恢复默认cube",
     "Status": "状态",
-    "CLog2 profile": "CLog2配置",
-    "Apply profile": "应用配置",
-    "Revert profile": "恢复配置",
-    "Target address": "目标地址",
     "FSGUI_HINT": "左右选择   SET保存   Q切换   MENU退出",
     "Folder": "文件夹",
     "WAIT...": "等待",

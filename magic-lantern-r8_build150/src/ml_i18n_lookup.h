@@ -39,6 +39,10 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Disable")) return CN_DISABLE;
     if (streq(en, "Default")) return CN_DEFAULT;
     if (streq(en, "Film")) return CN_FILM;
+    if (streq(en, "Help")) return CN_HELP;
+    if (streq(en, "Modules")) return CN_MODULES;
+    if (streq(en, "Scripts")) return CN_SCRIPTS;
+    if (streq(en, "VRAM")) return CN_VRAM;
     if (streq(en, "Top-Right")) return CN_TOP_RIGHT;
     if (streq(en, "Top-Left")) return CN_TOP_LEFT;
     if (streq(en, "Bottom-Right")) return CN_BOTTOM_RIGHT;
@@ -77,10 +81,6 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Cubes written")) return CN_CUBES_WRITTEN;
     if (streq(en, "Revert to stock cube")) return CN_REVERT_TO_STOCK_CUBE;
     if (streq(en, "Status")) return CN_STATUS;
-    if (streq(en, "CLog2 profile")) return CN_CLOG2_PROFILE;
-    if (streq(en, "Apply profile")) return CN_APPLY_PROFILE;
-    if (streq(en, "Revert profile")) return CN_REVERT_PROFILE;
-    if (streq(en, "Target address")) return CN_TARGET_ADDRESS;
     if (streq(en, "FSGUI_HINT")) return CN_FSGUI_HINT;
     if (streq(en, "Folder")) return CN_FOLDER;
     if (streq(en, "WAIT...")) return CN_WAIT;

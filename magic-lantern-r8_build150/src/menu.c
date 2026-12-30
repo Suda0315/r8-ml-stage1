@@ -887,8 +887,11 @@ static void entry_guess_icon_type(struct menu_entry * entry)
                     (entry->max * entry->min <= 0 ? IT_PERCENT_LOG_OFF : IT_PERCENT_LOG) :
                     (entry->max * entry->min <= 0 ? IT_PERCENT_OFF : IT_PERCENT);
         }
-        else
+        else if (!entry->update)
             entry->icon_type = IT_BOOL;
+        /* else: min == max and a dynamic update() fills them at draw time
+         * (e.g. lvlut "LUT file (.cube)"): keep IT_AUTO so it is not frozen
+         * as a switch before the list is known. */
     }
 }
 
