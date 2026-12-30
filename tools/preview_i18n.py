@@ -74,8 +74,20 @@ def render_preview(literals, glyphs):
             for x in range(x0, x0 + w):
                 px(x, y, color)
 
-    def draw_glyph(slot, x, y, color):
-        idx = slot - 0x80
+    def slot_of(c):
+        if c >= 0x81:
+            return c - 0x80
+        if c == 0x7F:
+            return 128
+        if 0x01 <= c <= 0x08:
+            return 128 + c
+        if c in (0x0B, 0x0C):
+            return 126 + c
+        if 0x0E <= c <= 0x1F:
+            return 125 + c
+        return 0
+
+    def draw_glyph(idx, x, y, color):
         if idx not in glyphs:
             return W
         _, b = glyphs[idx]
@@ -126,8 +138,9 @@ def render_preview(literals, glyphs):
 
     def draw_str(raw, x, y, color):
         for b in raw:
-            if b >= 0x80:
-                x += draw_glyph(b, x, y, color)
+            sl = slot_of(b)
+            if sl:
+                x += draw_glyph(sl, x, y, color)
             else:
                 x += draw_ascii(chr(b), x, y + 7, color)
         return x
@@ -139,9 +152,9 @@ def render_preview(literals, glyphs):
         ('CN_FILM_SIM', 'CN_ON'),
         ('CN_REALTIME_3D_LUT', 'CN_ON'),
         ('CN_PRESET_LOOKS', 'CN_OFF'),
-        ('CN_WB_KELVIN', 'CN_AUTO'),
-        ('CN_BATTERY__LP_E17_', 'CN_ON'),
-        ('CN_EXPO', 'CN_OFF'),
+        ('CN_POSITION', 'CN_TOP_RIGHT'),
+        ('CN_FOLDER', 'CN_FAILED'),
+        ('CN_NOT_WHILE_RECORDING', 'CN_WAIT'),
     ]
     for i, (k, v) in enumerate(rows):
         y = 64 + i * 58

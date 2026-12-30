@@ -238,10 +238,10 @@ static int rbf_font_load(char *file, font* f, int maxchar)
 }
 
 //-------------------------------------------------------------------
-/* CJK glyphs use 1-byte pseudo codes 0x80..0xFF (see tools/gen_i18n.py).
+/* CJK glyphs use 1-byte pseudo codes (0x81..0xFF + spare control bytes, see tools/gen_i18n.py).
  * Internal menu keys stay ASCII; only display strings contain these bytes. */
 static int __attribute__((noinline)) ml_cjk_draw_char(int x, int y, int ch, int fontspec) {
-    int slot = (uint8_t)ch - 0x80;
+    int slot = ml_cjk_slot((uint8_t)ch);
     if (slot <= 0 || slot >= ML_CJK_SLOT_COUNT) return ML_CJK_WIDTH;
 
     uint8_t * bmp = bmp_vram();
@@ -271,7 +271,7 @@ static inline int rbf_font_height(font *rbf_font) {
 }
 //-------------------------------------------------------------------
 static inline int rbf_char_width(font *rbf_font, int ch) {
-    if ((uint8_t)ch >= 0x80) return ML_CJK_WIDTH;
+    if (ml_cjk_slot((uint8_t)ch)) return ML_CJK_WIDTH;
     return (unsigned char)rbf_font->wTable[(uint8_t)ch];
 }
 
@@ -396,7 +396,7 @@ static void FAST font_draw_char_shadow(font *rbf_font, int x, int y, char *cdata
 //-------------------------------------------------------------------
 static int FAST rbf_draw_char(font *rbf_font, int x, int y, int ch, int fontspec) {
     ch = (uint8_t)ch;
-    if (ch >= 0x80)
+    if (ml_cjk_slot(ch))
         return ml_cjk_draw_char(x, y, ch, fontspec);
     // Get char data pointer
     char* cdata = rbf_font_char(rbf_font, ch);

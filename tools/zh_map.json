@@ -36,7 +36,14 @@
   },
   "choice": {
     "OFF": "关",
-    "ON": "开"
+    "ON": "开",
+    "Top-Right": "右上",
+    "Top-Left": "左上",
+    "Bottom-Right": "右下",
+    "Bottom-Left": "左下",
+    "Selected only": "仅所选",
+    "All 3 (safe)": "全部(安全)",
+    "Converted (cube.lut)": "转换后 (cube.lut)"
   },
   "module": {
     "Position": "位置",
@@ -74,6 +81,15 @@
     "Apply profile": "应用配置",
     "Revert profile": "恢复配置",
     "Target address": "目标地址",
-    "FSGUI_HINT": "左右选择   SET保存   Q切换   MENU退出"
+    "FSGUI_HINT": "左右选择   SET保存   Q切换   MENU退出",
+    "Folder": "文件夹",
+    "WAIT...": "等待",
+    "FAILED": "失败",
+    "Not applied": "未应用",
+    "Turn on the module fsgui (Film Sim) first.": "请先开启 fsgui 胶片模拟",
+    "Not while recording.": "录制中不可用",
+    "Reading the folder ...": "读取文件夹 ...",
+    "The first time takes a few seconds.": "首次需几秒",
+    "Copy .cube or Lightroom .xmp files to ML/LOOKS.": "把.cube或.xmp放入 ML/LOOKS"
   }
 }

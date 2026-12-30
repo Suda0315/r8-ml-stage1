@@ -49,11 +49,13 @@
 ## Stage 2 · 中文菜单版（已完成，待真机验证）
 
 - 卡包：`stage1-verified/R8_150_SD_CARD_zh/`
-- `autoexec.bin` 319,232 B（XOR=0，footer `E12FFF13`）；core + 4 个 `.mo` 全套重编，95 个符号缺失 0
-- 实现：1 字节伪编码 CJK 点阵（0x81..0xFB，123 字，28×28 黑体），显示层映射、内部 key 全不动；69 组中文文案
+- `autoexec.bin` 323,584 B（XOR=0，footer `E12FFF13`）；core + 4 个 `.mo` 全套重编，95 个符号缺失 0
+- 实现：1 字节伪编码 CJK 点阵（156 槽位，28×28 黑体），显示层映射、内部 key 全不动；85 组中文文案 / 151 字
+- 槽位方案：`0x81..0xFF`(127) + `0x7F`(1) + `0x01..0x08`(8) + `0x0B..0x0C`(2) + `0x0E..0x1F`(18)；`0x09/0x0A/0x0D` 保留
+- 接入点：`menu.c` 的 `name/value/pickbox_string/print_help_line`；`looks.mo` 的等待/失败/未应用直接中文字面量
 - 生成链：`tools/zh_map.json` → `tools/gen_i18n.py` → `src/ml_cjk_glyphs.h` / `ml_i18n_str.h` / `ml_i18n_lookup.h`
 - 字体预览：`docs/i18n_preview.bmp`（用编译产物真实字形渲染）
-- 校验脚本：`tools/preview_i18n.py`（69/69 中文字符串命中二进制）
+- 校验脚本：`tools/preview_i18n.py`（85/85 中文字符串命中二进制）
 - 已知坑：`FAST` 宏（`optimize("-O3")`）与 `-Os` 混用会让 GCC 错误消除 CJK 绘制，`ml_cjk_draw_char` 必须 `noinline`
 
 > 注：源码目录内 `origin` 仍指向上游 `DangLamTung/...`，是本仓库的子目录而非本仓库 remote；归档时勿误推上游。

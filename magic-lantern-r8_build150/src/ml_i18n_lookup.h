@@ -38,6 +38,13 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Enable")) return CN_ENABLE;
     if (streq(en, "Disable")) return CN_DISABLE;
     if (streq(en, "Default")) return CN_DEFAULT;
+    if (streq(en, "Top-Right")) return CN_TOP_RIGHT;
+    if (streq(en, "Top-Left")) return CN_TOP_LEFT;
+    if (streq(en, "Bottom-Right")) return CN_BOTTOM_RIGHT;
+    if (streq(en, "Bottom-Left")) return CN_BOTTOM_LEFT;
+    if (streq(en, "Selected only")) return CN_SELECTED_ONLY;
+    if (streq(en, "All 3 (safe)")) return CN_ALL_3_SAFE;
+    if (streq(en, "Converted (cube.lut)")) return CN_CONVERTED_CUBE_LUT;
     if (streq(en, "Position")) return CN_POSITION;
     if (streq(en, "Debug Hex")) return CN_DEBUG_HEX;
     if (streq(en, "Battery % (LP-E17)")) return CN_BATTERY_LP_E17;
@@ -74,6 +81,15 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Revert profile")) return CN_REVERT_PROFILE;
     if (streq(en, "Target address")) return CN_TARGET_ADDRESS;
     if (streq(en, "FSGUI_HINT")) return CN_FSGUI_HINT;
+    if (streq(en, "Folder")) return CN_FOLDER;
+    if (streq(en, "WAIT...")) return CN_WAIT;
+    if (streq(en, "FAILED")) return CN_FAILED;
+    if (streq(en, "Not applied")) return CN_NOT_APPLIED;
+    if (streq(en, "Turn on the module fsgui (Film Sim) first.")) return CN_TURN_ON_THE_MODULE_FSGUI_FILM_SIM_FIRST;
+    if (streq(en, "Not while recording.")) return CN_NOT_WHILE_RECORDING;
+    if (streq(en, "Reading the folder ...")) return CN_READING_THE_FOLDER;
+    if (streq(en, "The first time takes a few seconds.")) return CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS;
+    if (streq(en, "Copy .cube or Lightroom .xmp files to ML/LOOKS.")) return CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS;
     return en;
 }
 

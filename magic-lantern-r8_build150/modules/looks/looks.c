@@ -18,6 +18,7 @@
 #include "../r8_common/r8_mem.h"
 #include "../r8_common/r8_fio.h"
 #include "look_read.h"
+#include "ml_i18n_str.h"
 
 /* modules/fsgui/fsgui_storage.c */
 extern WEAK_FUNC(ret_0) int fsgui_present(void);
@@ -472,7 +473,7 @@ static MENU_UPDATE_FUNC(look_update)
     if (busy == 1 || i >= looks_n) return;
     live = fsgui_present() ? fsgui_live_name() : "";
     MENU_SET_NAME("%s", looks[i].name);
-    MENU_SET_VALUE("%s", i == working ? "WAIT..." : i == failed ? "FAILED"
+    MENU_SET_VALUE("%s", i == working ? CN_WAIT : i == failed ? CN_FAILED
                        : !strcmp(live, looks[i].name) ? "ON" : "");
     MENU_SET_RINFO("%s", look_kind(looks[i].file) == 1 ? "cube" : "xmp");
     MENU_SET_ENABLED(!strcmp(live, looks[i].name));
@@ -481,7 +482,7 @@ static MENU_UPDATE_FUNC(look_update)
     else if (i == working)
         MENU_SET_WARNING(MENU_WARN_INFO, "The first time takes a few seconds.");
     else if (i == failed)
-        MENU_SET_WARNING(MENU_WARN_ADVICE, "Not applied: %s.", fail_text);
+        MENU_SET_WARNING(MENU_WARN_ADVICE, CN_NOT_APPLIED ": %s.", fail_text);
 }
 
 static MENU_SELECT_FUNC(look_select)

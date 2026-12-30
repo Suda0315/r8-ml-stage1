@@ -2696,6 +2696,7 @@ static void display_customize_marker(struct menu_entry * entry, int x, int y)
 
 static void print_help_line(int color, int x, int y, char* msg)
 {
+    msg = (char*) ml_i18n_lookup(msg);
     int fnt = FONT(FONT_MED, color, MENU_BG_COLOR_HEADER_FOOTER);
     int len = bmp_string_width(fnt, msg);
     

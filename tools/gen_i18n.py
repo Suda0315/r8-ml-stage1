@@ -17,7 +17,34 @@ W = H = 28
 STRIDE = 4          # 32 bits per row, matches argnor23/argnor32 RBF stride
 BYTES_PER_GLYPH = STRIDE * H
 SLOT_FIRST = 0x80
-SLOT_COUNT = 128    # 0x80 = blank/undefined, 0x81..0xFF = 127 CJK chars
+SLOT_COUNT = 157    # slot 0 blank; 1..127 = 0x81..0xFF, 128 = 0x7F,
+                    # 129..136 = 0x01..0x08, 137..138 = 0x0B..0x0C, 139..156 = 0x0E..0x1F
+                    # (0x09 \t, 0x0A \n, 0x0D \r stay reserved)
+
+# slot index -> pseudo code byte (kept in sync with ml_cjk_slot() in ml_cjk_glyphs.h)
+CODE_OF_SLOT = {s: 0x80 + s for s in range(1, 128)}
+CODE_OF_SLOT[128] = 0x7F
+for _i in range(8):
+    CODE_OF_SLOT[129 + _i] = 0x01 + _i
+for _i in range(2):
+    CODE_OF_SLOT[137 + _i] = 0x0B + _i
+for _i in range(18):
+    CODE_OF_SLOT[139 + _i] = 0x0E + _i
+assert len(CODE_OF_SLOT) == SLOT_COUNT - 1
+
+SLOT_HELPER = """
+/* Map a pseudo code byte to its glyph slot (0 = not a CJK code). */
+static inline int ml_cjk_slot(unsigned int ch)
+{
+    ch &= 0xFF;
+    if (ch >= 0x81) return (int)(ch - 0x80);                /* 1..127  */
+    if (ch == 0x7F) return 128;
+    if (ch >= 0x01 && ch <= 0x08) return 128 + (int)ch;     /* 129..136 */
+    if (ch == 0x0B || ch == 0x0C) return 126 + (int)ch;     /* 137..138 */
+    if (ch >= 0x0E && ch <= 0x1F) return 125 + (int)ch;     /* 139..156 */
+    return 0;
+}
+"""
 
 # ---- Windows GDI: render glyph into 32bpp top-down DIB ----
 class LOGFONTW(ctypes.Structure):
@@ -131,8 +158,8 @@ def main():
                     all_zh.append(ch)
     if len(all_zh) > SLOT_COUNT - 1:
         raise SystemExit('Too many CJK chars: %d > %d' % (len(all_zh), SLOT_COUNT - 1))
-    slot_of = {ch: SLOT_FIRST + 1 + i for i, ch in enumerate(all_zh)}
-    print('CJK chars:', len(all_zh), 'slots: 0x81..0x%02x' % (SLOT_FIRST + len(all_zh)))
+    slot_of = {ch: CODE_OF_SLOT[1 + i] for i, ch in enumerate(all_zh)}
+    print('CJK chars:', len(all_zh), 'codes: 1..%d' % len(all_zh))
 
     # 1) glyph table
     glyph_lines = [
@@ -144,6 +171,7 @@ def main():
         '#define ML_CJK_HEIGHT %d' % H,
         '#define ML_CJK_STRIDE %d' % STRIDE,
         '#define ML_CJK_SLOT_COUNT %d' % SLOT_COUNT,
+        SLOT_HELPER,
         '',
         '/* 1-byte pseudo-encoded CJK glyphs, LSB-first bit rows (same as RBF). */',
         'static const unsigned char ml_cjk_glyphs[ML_CJK_SLOT_COUNT][%d] = {' % BYTES_PER_GLYPH,
