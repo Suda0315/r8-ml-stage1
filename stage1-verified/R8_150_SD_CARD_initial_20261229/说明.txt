@@ -1,0 +1,22 @@
+R8 魔灯 初版（可在 R8 1.5.0 真机运行的那一版）
+================================================
+日期：2026-12-29（英文版，非中文 UI）
+来源：DangLamTung/magic-lantern-r8_build150 的 claude/boot-crash 分支
+      （自有栈 task_create_own_stack 修复，解决 Err70）
+
+卡根文件：
+- autoexec.bin        301,952 B   md5 c0ed90c56018560a820c619bd8e48951  (XOR=0)
+- ML/                 同目录整包放入 SD 卡根即可使用
+
+首次真机验证：2026-12-29 20:32
+  - R8 1.5.0 正常启动，LiveView 右上角出现绿色电池 100%（batt_v 生效），Err70 消失
+
+默认启用模块（ML/SETTINGS/*.en）：
+  audiose, batt_v, fsgui, looks, lvlut, mlv_lite, ogate
+  （ML/MODULES 共 32 个 .mo；未启用项等需要时再建 .en）
+
+说明：
+- 这版是 12-29 的基线：英文菜单、Classic/Sidebar 原样，未含 12-30 之后的中文化、
+  UI v6/v7/v8、Light(白底)配色、Dark 配色、Spotmeter/False color。
+- 与 2026-12-30 之后的"当前版"完全独立，可单独刷机回退使用。
+- 备份位置（本工作区）：R8_150_SD_CARD_bootfix（与本目录内容一致，83 文件）

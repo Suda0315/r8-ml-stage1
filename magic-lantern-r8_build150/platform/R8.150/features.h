@@ -104,6 +104,9 @@
 #define FEATURE_RAW_HISTOGRAM
 #define FEATURE_VECTORSCOPE
 #define FEATURE_WAVEFORM
+/* Exposure aids ported from upstream ML: spotmeter + false colour */
+#define FEATURE_SPOTMETER
+#define FEATURE_FALSE_COLOR
 
 // RAW LiveView (T4 port): mlv_lite links against raw_lv_*; the frame tick is
 // still missing (T5), so recording is not expected to work until then.
