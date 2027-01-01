@@ -1,7 +1,12 @@
-# Canon EOS R8（固件 1.5.0）魔灯 · Stage 1 已验证基线
+# Canon EOS R8（固件 1.5.0）魔灯 · 中文精简版 + 引导安装包
 
-归档时间：2026-12-30
-来源：`C:\Users\Suda\WorkBuddy\2026-12-29-12-15-27`（2026-12-29 全天安装、排障与改造成果）
+归档时间：2026-12-30（2027-01-01 补安装引导说明）
+
+## 🔴 装之前必读
+
+**不是「拷卡包就能开机」**：R8 启动魔灯需要两个引导标记同时存在 —— ① 机身 `EnableBootDisk`（相机侧，一次性，`tools/canon_bootflag4.py`）② SD 卡 VBR 标记（`EOS_DEVELOP` + `BOOTDISK`，`tools/patch_vbr.py`）。缺一个，相机就像没装一样正常开机。
+
+**完整安装步骤、排查表、卸载回退、卡包选择**见 👉 [`stage1-verified/docs/R8_魔灯安装必看_注意事项.md`](stage1-verified/docs/R8_魔灯安装必看_注意事项.md)
 
 ## 现状
 
@@ -18,9 +23,13 @@
 
 | 路径 | 说明 |
 |---|---|
-| `stage1-verified/R8_150_SD_CARD_bootfix/` | 最终可用卡包，直接 robocopy 到卡即可 |
+| `stage1-verified/docs/R8_魔灯安装必看_注意事项.md` | **先读这个**：引导前提、安装步骤、排查表、卸载回退 |
+| `stage1-verified/R8_150_SD_CARD_zh/` | 中文版卡包（推荐）：4 模块 + Dark 主题 + Spotmeter/False color |
+| `stage1-verified/R8_150_SD_CARD_minimal/` | 英文 4 模块卡包（中文版异常时回退） |
+| `stage1-verified/R8_150_SD_CARD_bootfix/` | 英文 7 模块卡包（含 ogate / audiose / mlv_lite，完整功能基线） |
+| `stage1-verified/R8_150_SD_CARD_initial_20261229/` | 12-29 初版卡包（归档对照） |
 | `stage1-verified/docs/` | 交接文档、安装步骤、胶片使用说明、工作日志 |
-| `stage1-verified/tools/` | bootflag 脚本、XMP 转换脚本、LUNA 预设等小工具 |
+| `stage1-verified/tools/` | `patch_vbr.py`（卡侧引导）、`canon_bootflag4.py`（机身侧引导）、XMP 转换、LUNA 预设 |
 | `magic-lantern-r8_build150/` | 完整源码（含上游 git 历史 + 本地 `lvlut.c` 改动） |
 | `qemu-canon-r8-docs/` | 配套仓库的分析文档、脚本、工具（不含 QEMU 源码） |
 
