@@ -44,7 +44,7 @@
 
 ## 拷卡
 
-把本目录内容 robocopy 到卡根（先删原 `autoexec.bin` 与 `ML\`），然后 `Write-VolumeCache -DriveLetter <卡盘符>`。
+新卡可**全程在电脑上操作**：电脑格式化（exFAT 推荐 / FAT32）→ `stage1-verified/tools/patch_vbr.py <盘符> --write` 补引导 → 把本目录内容 robocopy 到卡根（先删原 `autoexec.bin` 与 `ML\`）→ `Write-VolumeCache -DriveLetter <卡盘符>` → 插相机开机。**不必先插相机格式化或先插一遍相机**；仅另一台新相机首次使用时需跑一次 `canon_bootflag4.py`。详见 `stage1-verified/docs/R8_魔灯安装必看_注意事项.md` §2。
 
 ## 回滚
 
