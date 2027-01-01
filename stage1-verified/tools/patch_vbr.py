@@ -1,4 +1,4 @@
-"""Patch Canon FAT32 VBR boot flags on an SD card volume (card-side boot flag).
+"""Patch Canon FAT32/exFAT VBR boot flags on an SD card volume.
 
 Why: the R8 only loads <SD>/autoexec.bin when BOTH boot flags are present:
   1) camera-side EnableBootDisk (tools/canon_bootflag4.py)
@@ -6,17 +6,16 @@ Why: the R8 only loads <SD>/autoexec.bin when BOTH boot flags are present:
 
 Usage (run as Administrator on Windows):
   python patch_vbr.py H            # read-only probe
-  python patch_vbr.py H --write    # lock volume, write EOS_DEVELOP/BOOTDISK, verify
+       python patch_vbr.py H --write    # lock volume, write EOS_DEVELOP/BOOTDISK, verify
 
-Offsets come from Magic Lantern src/bootflags.c (FAT32, partition type 0x0b/0x0c):
-  VBR + 0x47  "EOS_DEVELOP" (11 bytes, was the volume label)
-  VBR + 0x5C  "BOOTDISK"    (8 bytes, boot code area)
-
-FAT32 only (checks "FAT32" at VBR+0x52). exFAT is NOT handled.
-Re-formatting the card wipes this mark -> run --write again.
+Offsets come from Magic Lantern src/bootflags.c:
+  FAT32 (type 0x0b/0x0c): VBR + 0x47 "EOS_DEVELOP", + 0x5C "BOOTDISK"
+  exFAT (type 0x07):      VBR + 0x82 "EOS_DEVELOP", + 0x7A "BOOTDISK",
+                          backup VBR @sector 12, checksum @sector 11 / 23
 """
 import ctypes
 import hashlib
+import struct
 import sys
 from ctypes import wintypes
 
@@ -37,6 +36,26 @@ OFF_BOOTDISK = 0x5C
 DEVELOP = b"EOS_DEVELOP"
 BOOTDISK = b"BOOTDISK"
 ORIG_SHA256 = "D7A7A4A8B5C40F0ECB4F7D0B0D6A"  # optional guard, set by caller
+
+EXFAT_OFF_DEVELOP = 0x82
+EXFAT_OFF_BOOTDISK = 0x7A
+
+
+def exfat_vbr_checksum(vbr12):
+    """exFAT VBR checksum over sectors 0-10, skipping volume flags/percent in use."""
+    c = 0
+    for i in range(512 * 11):
+        if i in (106, 107, 112):
+            continue
+        c = (((c << 31) | (c >> 1)) + vbr12[i]) & 0xFFFFFFFF
+    return c
+
+
+def patch_exfat_half(buf, base):
+    buf[base + EXFAT_OFF_DEVELOP:base + EXFAT_OFF_DEVELOP + 11] = DEVELOP
+    buf[base + EXFAT_OFF_BOOTDISK:base + EXFAT_OFF_BOOTDISK + 8] = BOOTDISK
+    csum = struct.pack("<I", exfat_vbr_checksum(buf[base:base + 512 * 12])) * 128
+    buf[base + 512 * 11:base + 512 * 12] = csum
 
 
 def main():
@@ -102,12 +121,68 @@ def main():
         print("  0x52 [%s]" % raw[0x52:0x5A].decode("latin1"))
         print("  0x5C [%s]" % raw[OFF_BOOTDISK:OFF_BOOTDISK + 8].decode("latin1"))
 
-        if raw[0x52:0x57] != b"FAT32":
-            print("not FAT32 at 0x52, abort")
+        is_exfat = raw[3:11] == b"EXFAT   " and raw[510:512] == b"\x55\xaa"
+        is_fat32 = raw[0x52:0x57] == b"FAT32"
+        if not (is_exfat or is_fat32):
+            print("not FAT32 or exFAT VBR, abort")
             return 4
         if expect and sha.lower() != expect.lower():
             print("sha mismatch, abort (want %s)" % expect)
             return 5
+
+        if is_exfat:
+            print("  exFAT 0x7A [%s]" % raw[EXFAT_OFF_BOOTDISK:EXFAT_OFF_BOOTDISK + 8].decode("latin1"))
+            print("       0x82 [%s]" % raw[EXFAT_OFF_DEVELOP:EXFAT_OFF_DEVELOP + 11].decode("latin1"))
+            already = (raw[EXFAT_OFF_DEVELOP:EXFAT_OFF_DEVELOP + 11] == DEVELOP and
+                       raw[EXFAT_OFF_BOOTDISK:EXFAT_OFF_BOOTDISK + 8] == BOOTDISK)
+            if already:
+                print("already patched, nothing to do")
+                return 0
+            if not do_write:
+                print("probe only (use --write to patch)")
+                return 0
+
+            w = wintypes.DWORD(0)
+            big = ctypes.create_string_buffer(512 * 24)
+            if not k32.SetFilePointerEx(h, 0, None, 0):
+                print("seek(24) failed err=%d" % ctypes.get_last_error())
+                return 3
+            if not k32.ReadFile(h, big, 512 * 24, ctypes.byref(n), None):
+                print("read(24) failed err=%d" % ctypes.get_last_error())
+                return 3
+            raw24 = bytearray(big.raw)
+            patch_exfat_half(raw24, 0)
+            patch_exfat_half(raw24, 512 * 12)
+            out24 = ctypes.create_string_buffer(bytes(raw24), 512 * 24)
+            if not k32.SetFilePointerEx(h, 0, None, 0):
+                print("seek(w24) failed err=%d" % ctypes.get_last_error())
+                return 6
+            if not k32.WriteFile(h, out24, 512 * 24, ctypes.byref(w), None):
+                print("write(24) failed err=%d" % ctypes.get_last_error())
+                return 6
+            print("write returned %d bytes" % w.value)
+
+            back24 = ctypes.create_string_buffer(512 * 24)
+            if not k32.SetFilePointerEx(h, 0, None, 0):
+                print("seek(r24) failed err=%d" % ctypes.get_last_error())
+                return 7
+            if not k32.ReadFile(h, back24, 512 * 24, ctypes.byref(w), None):
+                print("readback(24) failed err=%d" % ctypes.get_last_error())
+                return 7
+            rb24 = back24.raw
+            ok = True
+            for base in (0, 512 * 12):
+                half = rb24[base:base + 512 * 12]
+                mark = (half[EXFAT_OFF_DEVELOP:EXFAT_OFF_DEVELOP + 11] == DEVELOP and
+                        half[EXFAT_OFF_BOOTDISK:EXFAT_OFF_BOOTDISK + 8] == BOOTDISK)
+                cs = int.from_bytes(half[512 * 11:512 * 11 + 4], "little")
+                good = mark and cs == exfat_vbr_checksum(half) and \
+                    half[3:11] == b"EXFAT   " and half[510:512] == b"\x55\xaa"
+                print("  sector %d: mark=%s checksum=%s (%08x)" %
+                      (base // 512, mark, cs == exfat_vbr_checksum(half), cs))
+                ok = ok and good
+            print("verify=%s" % ok)
+            return 0 if ok else 8
 
         already = (raw[OFF_DEVELOP:OFF_DEVELOP + 11] == DEVELOP and
                    raw[OFF_BOOTDISK:OFF_BOOTDISK + 8] == BOOTDISK)
