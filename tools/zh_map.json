@@ -136,6 +136,10 @@
     "Vertical selection": "纵向选择",
     "Waveform": "波形图",
     "Waveform Size": "波形尺寸",
+    "Waveform ON/OFF": "波形图 开/关",
+    "Histogram ON/OFF": "直方图 开/关",
+    "Shutter Angle": "快门角",
+    "Shutter Lock": "快门锁",
     "White Balance": "白平衡",
     "Show Overlay": "显示叠加",
     "Global Draw setting": "全局叠加设置",
@@ -209,6 +213,9 @@
     "Preset Looks": "预设滤镜",
     "Realtime 3D LUT": "实时LUT",
     "Log curve": "对数曲线",
+    "CLog3 (look.lut)": "CLog3(look.lut)",
+    "CLog2 approx (clog2.lut)": "CLog2 近似(clog2.lut)",
+    "Converted (cube.lut)": "转换(cube.lut)",
     "Apply selected .lut": "应用所选.lut",
     "LUT file (.cube)": "LUT文件(.cube)",
     "Rescan ML/LUT": "重扫LUT",
@@ -332,6 +339,11 @@
     "Convert the .cube to ML/LUT/cube.lut without applying it.": "仅转换 .cube，不应用",
     "For .cube sources: write all three stock cubes or only lvlut.cube.": "写入内置 cube 或 lvlut.cube",
     "lvlut: refused, recording in progress": "录制中禁止操作",
-    "Show raw PROP_BATTERY_REPORT debug values.": "显示电池调试原始值"
+    "Show raw PROP_BATTERY_REPORT debug values.": "显示电池调试原始值",
+    "Shutter angle in degrees: shutter = angle / (360 * fps).": "快门角(度)：快门 = 角度 / (360 * 帧率)",
+    "180 at 25fps = 1/50s. Takes over manual shutter; OFF returns it.": "25fps 下 180 度 = 1/50 秒；开启后接管手动快门，设为关即归还",
+    "CLog2 approx is a CLog3->CLog2 look (tone re-encode only): it does NOT add dynamic range or recover clipped highlights.": "CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光",
+    "Turn the waveform overlay on or off.": "开启或关闭波形图叠加",
+    "Turn the histogram overlay on or off.": "开启或关闭直方图叠加"
   }
 }

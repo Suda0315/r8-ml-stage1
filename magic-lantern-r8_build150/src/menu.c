@@ -4533,7 +4533,17 @@ void menu_entry_select(
         }
         else */
         {
-            if (submenu_level && edit_mode && IS_SINGLE_ITEM_SUBMENU_ENTRY(entry))
+            /* v12: entries that have child options open the option panel on SET
+             * instead of toggling the parent switch (e.g. Waveform / Histogram). */
+            if (!submenu_level && !edit_mode && !entry->select_Q &&
+                entry->children && !MENU_IS_EOL(entry->children))
+            {
+                menu_toggle_submenu();
+                if (HAS_SINGLE_ITEM_SUBMENU(entry) && SHOULD_USE_EDIT_MODE(entry->children))
+                    edit_mode = 1;
+                entry_used = 1;
+            }
+            else if (submenu_level && edit_mode && IS_SINGLE_ITEM_SUBMENU_ENTRY(entry))
             {
                 edit_mode = 0;
                 submenu_level = MAX(submenu_level - 1, 0);

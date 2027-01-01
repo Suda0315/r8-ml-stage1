@@ -57,12 +57,15 @@ extern int mmu_reserve_pages_for_patches(const struct patch *patches, uint32_t c
 
 /* Which .lut to apply:
  *   0 = ML/LUT/look.lut   (creative look on top of Canon's cube, CLog3)
- *   1 = ML/LUT/cube.lut   (output of "Convert .cube -> cube.lut") */
+ *   1 = ML/LUT/clog2.lut  (approximate CLog3 -> CLog2 tone transform)
+ *   2 = ML/LUT/cube.lut   (output of "Convert .cube -> cube.lut") */
 static CONFIG_INT("lvlut.file", lut_file_sel, 0);
 
 static const char *lut_file_path(void)
 {
-    return lut_file_sel == 1 ? LUT_FILE_CVT : LUT_FILE_LOOK;
+    if (lut_file_sel == 1) return LUT_FILE_CLOG2;
+    if (lut_file_sel == 2) return LUT_FILE_CVT;
+    return LUT_FILE_LOOK;
 }
 
 /* ---- .cube picker: list the .cube files in ML/LUT so the camera can choose ---- */
@@ -1078,17 +1081,17 @@ static struct menu_entry lut_menu[] = {
                 .name    = "Log curve",
                 .priv    = &lut_file_sel,
                 .min     = 0,
-                .max     = 1,
-                .choices = (const char *[]) { "CLog3 (look.lut)", "Converted (cube.lut)" },
+                .max     = 2,
+                .choices = (const char *[]) { "CLog3 (look.lut)", "CLog2 approx (clog2.lut)", "Converted (cube.lut)" },
                 .help    = "Which .lut the Apply selected .lut action uses.",
-                .help2   = "CLog3: ML/LUT/look.lut. Converted: ML/LUT/cube.lut, "
-                           "made by Convert .cube -> cube.lut.",
+                .help2   = "CLog2 approx is a CLog3->CLog2 look (tone re-encode only): "
+                           "it does NOT add dynamic range or recover clipped highlights.",
             },
             {
                 .name   = "Apply selected .lut",
                 .select = lut_apply_priv,
                 .help   = "Write the generated cube over the selected stock cube.",
-                .help2  = "File is ML/LUT/look.lut (CLog3) or ML/LUT/cube.lut (Converted).",
+                .help2  = "File is ML/LUT/look.lut, clog2.lut or cube.lut.",
             },
             {
                 .name    = "LUT file (.cube)",

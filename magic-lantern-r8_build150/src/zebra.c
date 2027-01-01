@@ -3027,6 +3027,12 @@ struct menu_entry zebra_menus[] = {
         .submenu_width = 700,
         .children =  (struct menu_entry[]) {
             {
+                .name = "Histogram ON/OFF",
+                .priv = &hist_draw,
+                .max = 1,
+                .help = "Turn the histogram overlay on or off.",
+            },
+            {
                 .name = "Histogram type",
                 .priv = &hist_type,
                 .update = raw_histo_update,
@@ -3086,6 +3092,12 @@ struct menu_entry zebra_menus[] = {
         .help = "Exposure aid: useful for checking overall brightness.",
         .depends_on = DEP_GLOBAL_DRAW | DEP_EXPSIM,
         .children =  (struct menu_entry[]) {
+            {
+                .name = "Waveform ON/OFF",
+                .priv = &waveform_draw,
+                .max = 1,
+                .help = "Turn the waveform overlay on or off.",
+            },
             {
                 .name = "Waveform Size",
                 .priv = &waveform_size, 

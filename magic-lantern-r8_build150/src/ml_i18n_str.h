@@ -138,6 +138,10 @@
 #define CN_VERTICAL_SELECTION "纵向选择"  /* 纵向选择 */
 #define CN_WAVEFORM "波形图"  /* 波形图 */
 #define CN_WAVEFORM_SIZE "波形尺寸"  /* 波形尺寸 */
+#define CN_WAVEFORM_ON_OFF "波形图 开/关"  /* 波形图 开/关 */
+#define CN_HISTOGRAM_ON_OFF "直方图 开/关"  /* 直方图 开/关 */
+#define CN_SHUTTER_ANGLE "快门角"  /* 快门角 */
+#define CN_SHUTTER_LOCK "快门锁"  /* 快门锁 */
 #define CN_WHITE_BALANCE "白平衡"  /* 白平衡 */
 #define CN_SHOW_OVERLAY "显示叠加"  /* 显示叠加 */
 #define CN_GLOBAL_DRAW_SETTING "全局叠加设置"  /* 全局叠加设置 */
@@ -204,6 +208,8 @@
 #define CN_PRESET_LOOKS "预设滤镜"  /* 预设滤镜 */
 #define CN_REALTIME_3D_LUT "实时LUT"  /* 实时LUT */
 #define CN_LOG_CURVE "对数曲线"  /* 对数曲线 */
+#define CN_CLOG3_LOOK_LUT "CLog3(look.lut)"  /* CLog3(look.lut) */
+#define CN_CLOG2_APPROX_CLOG2_LUT "CLog2 近似(clog2.lut)"  /* CLog2 近似(clog2.lut) */
 #define CN_APPLY_SELECTED_LUT "应用所选.lut"  /* 应用所选.lut */
 #define CN_LUT_FILE_CUBE "LUT文件(.cube)"  /* LUT文件(.cube) */
 #define CN_RESCAN_ML_LUT "重扫LUT"  /* 重扫LUT */
@@ -308,5 +314,10 @@
 #define CN_FOR_CUBE_SOURCES_WRITE_ALL_THREE_STOCK_CUBES_OR_ONLY_LVLUT_CUBE "写入内置 cube 或 lvlut.cube"  /* 写入内置 cube 或 lvlut.cube */
 #define CN_LVLUT_REFUSED_RECORDING_IN_PROGRESS "录制中禁止操作"  /* 录制中禁止操作 */
 #define CN_SHOW_RAW_PROP_BATTERY_REPORT_DEBUG_VALUES "显示电池调试原始值"  /* 显示电池调试原始值 */
+#define CN_SHUTTER_ANGLE_IN_DEGREES_SHUTTER_ANGLE_360_FPS "快门角(度)：快门 = 角度 / (360 * 帧率)"  /* 快门角(度)：快门 = 角度 / (360 * 帧率) */
+#define CN_CN_180_AT_25FPS_1_50S_TAKES_OVER_MANUAL_SHUTTER_OFF_RETURNS_IT "25fps 下 180 度 = 1/50 秒；开启后接管手动快门，设为关即归还"  /* 25fps 下 180 度 = 1/50 秒；开启后接管手动快门，设为关即归还 */
+#define CN_CLOG2_APPROX_IS_A_CLOG3_CLOG2_LOOK_TONE_RE_ENCODE_ONLY_IT_DOES_NOT_ADD_DYNAMIC_RANGE_OR_RECOVER_CLIPPED_HIGHLIGHTS "CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光"  /* CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光 */
+#define CN_TURN_THE_WAVEFORM_OVERLAY_ON_OR_OFF "开启或关闭波形图叠加"  /* 开启或关闭波形图叠加 */
+#define CN_TURN_THE_HISTOGRAM_OVERLAY_ON_OR_OFF "开启或关闭直方图叠加"  /* 开启或关闭直方图叠加 */
 
 #endif

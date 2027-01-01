@@ -141,6 +141,10 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Vertical selection")) return CN_VERTICAL_SELECTION;
     if (streq(en, "Waveform")) return CN_WAVEFORM;
     if (streq(en, "Waveform Size")) return CN_WAVEFORM_SIZE;
+    if (streq(en, "Waveform ON/OFF")) return CN_WAVEFORM_ON_OFF;
+    if (streq(en, "Histogram ON/OFF")) return CN_HISTOGRAM_ON_OFF;
+    if (streq(en, "Shutter Angle")) return CN_SHUTTER_ANGLE;
+    if (streq(en, "Shutter Lock")) return CN_SHUTTER_LOCK;
     if (streq(en, "White Balance")) return CN_WHITE_BALANCE;
     if (streq(en, "Show Overlay")) return CN_SHOW_OVERLAY;
     if (streq(en, "Global Draw setting")) return CN_GLOBAL_DRAW_SETTING;
@@ -208,6 +212,8 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "Preset Looks")) return CN_PRESET_LOOKS;
     if (streq(en, "Realtime 3D LUT")) return CN_REALTIME_3D_LUT;
     if (streq(en, "Log curve")) return CN_LOG_CURVE;
+    if (streq(en, "CLog3 (look.lut)")) return CN_CLOG3_LOOK_LUT;
+    if (streq(en, "CLog2 approx (clog2.lut)")) return CN_CLOG2_APPROX_CLOG2_LUT;
     if (streq(en, "Apply selected .lut")) return CN_APPLY_SELECTED_LUT;
     if (streq(en, "LUT file (.cube)")) return CN_LUT_FILE_CUBE;
     if (streq(en, "Rescan ML/LUT")) return CN_RESCAN_ML_LUT;
@@ -315,6 +321,11 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "For .cube sources: write all three stock cubes or only lvlut.cube.")) return CN_FOR_CUBE_SOURCES_WRITE_ALL_THREE_STOCK_CUBES_OR_ONLY_LVLUT_CUBE;
     if (streq(en, "lvlut: refused, recording in progress")) return CN_LVLUT_REFUSED_RECORDING_IN_PROGRESS;
     if (streq(en, "Show raw PROP_BATTERY_REPORT debug values.")) return CN_SHOW_RAW_PROP_BATTERY_REPORT_DEBUG_VALUES;
+    if (streq(en, "Shutter angle in degrees: shutter = angle / (360 * fps).")) return CN_SHUTTER_ANGLE_IN_DEGREES_SHUTTER_ANGLE_360_FPS;
+    if (streq(en, "180 at 25fps = 1/50s. Takes over manual shutter; OFF returns it.")) return CN_CN_180_AT_25FPS_1_50S_TAKES_OVER_MANUAL_SHUTTER_OFF_RETURNS_IT;
+    if (streq(en, "CLog2 approx is a CLog3->CLog2 look (tone re-encode only): it does NOT add dynamic range or recover clipped highlights.")) return CN_CLOG2_APPROX_IS_A_CLOG3_CLOG2_LOOK_TONE_RE_ENCODE_ONLY_IT_DOES_NOT_ADD_DYNAMIC_RANGE_OR_RECOVER_CLIPPED_HIGHLIGHTS;
+    if (streq(en, "Turn the waveform overlay on or off.")) return CN_TURN_THE_WAVEFORM_OVERLAY_ON_OR_OFF;
+    if (streq(en, "Turn the histogram overlay on or off.")) return CN_TURN_THE_HISTOGRAM_OVERLAY_ON_OR_OFF;
     return en;
 }
 

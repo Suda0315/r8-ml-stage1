@@ -281,6 +281,32 @@ void close_liveview()
 
 static CONFIG_INT("shutter.lock", shutter_lock, 0);
 static CONFIG_INT("shutter.lock.value", shutter_lock_value, 0);
+static CONFIG_INT("shutter.angle", shutter_angle, 0);   /* 0=OFF, 1=45, 2=90, 3=180, 4=270, 5=360 degrees */
+
+/* v12: shutter angle -> raw shutter value at current video fps.
+ * t = angle / (360 * fps); clamp to 360 degrees (one frame) and camera fastest. */
+static int shutter_angle_to_raw(int code, int fps)
+{
+    static const int angles[] = {0, 45, 90, 180, 270, 360};
+    if (code < 1 || code > 5 || fps <= 0) return 0;
+    int min_ms = 1000 / fps;
+    int ms = (int)(1000.0f * angles[code] / (360.0f * fps) + 0.5f);
+    if (ms > min_ms) ms = min_ms;
+    if (ms < 1) ms = 1;
+    int raw = shutter_ms_to_raw(ms);
+    return COERCE(raw, shutter_ms_to_raw(min_ms), FASTEST_SHUTTER_SPEED_RAW);
+}
+
+static void shutter_angle_step()
+{
+    if (!shutter_angle || video_mode_fps <= 0 || RECORDING_H264) return;
+    shutter_lock = 0;   /* mutually exclusive with Shutter Lock */
+    if (gui_menu_shown()) return;
+    int raw = shutter_angle_to_raw(shutter_angle, video_mode_fps);
+    if (!raw || raw == lens_info.raw_shutter) return;
+    msleep(100);
+    lens_set_rawshutter(raw);
+}
 
 #ifdef FEATURE_SHUTTER_LOCK
 static void
@@ -301,6 +327,7 @@ shutter_lock_print(
 
 static void shutter_lock_step()
 {
+    if (shutter_angle) return;  /* v12: Shutter Angle owns PROP_SHUTTER */
     if (is_movie_mode()) // no effect in photo mode
     {
         int shutter = lens_info.raw_shutter;
@@ -394,6 +421,7 @@ void movtweak_step()
             #ifdef FEATURE_SHUTTER_LOCK
             if (shutter_lock) shutter_lock_step();
             #endif
+            shutter_angle_step();
         }
 
         #ifdef FEATURE_FORCE_LIVEVIEW
@@ -1142,6 +1170,16 @@ static struct menu_entry movie_tweaks_menus[] = {
                     .depends_on = DEP_MOVIE_MODE,
                 },
                 #endif
+                {
+                    .name = "Shutter Angle",
+                    .priv = &shutter_angle,
+                    .max = 5,
+                    .choices = CHOICES("OFF", "45", "90", "180", "270", "360"),
+                    .icon_type = IT_DICE_OFF,
+                    .help   = "Shutter angle in degrees: shutter = angle / (360 * fps).",
+                    .help2  = "180 at 25fps = 1/50s. Takes over manual shutter; OFF returns it.",
+                    .depends_on = DEP_MOVIE_MODE,
+                },
 
                 MENU_EOL
         }
