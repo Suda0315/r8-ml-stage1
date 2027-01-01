@@ -344,6 +344,7 @@
     "180 at 25fps = 1/50s. Takes over manual shutter; OFF returns it.": "25fps 下 180 度 = 1/50 秒；开启后接管手动快门，设为关即归还",
     "CLog2 approx is a CLog3->CLog2 look (tone re-encode only): it does NOT add dynamic range or recover clipped highlights.": "CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光",
     "Turn the waveform overlay on or off.": "开启或关闭波形图叠加",
-    "Turn the histogram overlay on or off.": "开启或关闭直方图叠加"
+    "Turn the histogram overlay on or off.": "开启或关闭直方图叠加",
+    "Expo props (BV/Sh/Ap/FL)": "曝光属性(BV/快门/光圈/焦段)"
   }
 }

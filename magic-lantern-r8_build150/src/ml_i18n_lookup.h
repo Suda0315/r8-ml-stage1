@@ -326,6 +326,7 @@ static const char* ml_i18n_lookup(const char* en)
     if (streq(en, "CLog2 approx is a CLog3->CLog2 look (tone re-encode only): it does NOT add dynamic range or recover clipped highlights.")) return CN_CLOG2_APPROX_IS_A_CLOG3_CLOG2_LOOK_TONE_RE_ENCODE_ONLY_IT_DOES_NOT_ADD_DYNAMIC_RANGE_OR_RECOVER_CLIPPED_HIGHLIGHTS;
     if (streq(en, "Turn the waveform overlay on or off.")) return CN_TURN_THE_WAVEFORM_OVERLAY_ON_OR_OFF;
     if (streq(en, "Turn the histogram overlay on or off.")) return CN_TURN_THE_HISTOGRAM_OVERLAY_ON_OR_OFF;
+    if (streq(en, "Expo props (BV/Sh/Ap/FL)")) return CN_EXPO_PROPS_BV_SH_AP_FL;
     return en;
 }
 

@@ -1764,9 +1764,11 @@ PROP_HANDLER( PROP_SHUTTER )
     int raw = shutter_prop_to_raw(buf, 0);
 
 #ifndef FEATURE_EXPO_OVERRIDE
-    /* Read-only port: keep lens_info.shutter in sync so the MLV EXPO block has a
-     * real exposure time (see the PROP_ISO comment above for the rationale). */
-    if (shooting_mode != SHOOTMODE_AV && shooting_mode != SHOOTMODE_P)
+    /* Read-only port: keep lens_info.shutter in sync so the MLV EXPO block and
+     * the info bar show real exposure (see the PROP_ISO comment above).
+     * Av/P use PROP_SHUTTER_AUTO, but PROP_SHUTTER also carries the live value
+     * on R8, so do not exclude those modes here. */
+    if (raw)
         lensinfo_set_shutter(raw);
 #else
     if (!CONTROL_BV) 
@@ -1801,11 +1803,16 @@ PROP_HANDLER( PROP_APERTURE )
     int raw = aperture_prop_to_raw(buf);
 
     //~ NotifyBox(2000, "%x %x %x %x ", raw, CONTROL_BV, lens_info.raw_aperture_min, lens_info.raw_aperture_max);
+#ifndef FEATURE_EXPO_OVERRIDE
+    /* Read-only port: CONTROL_BV stays non-zero in movie LiveView even without
+     * expo override, so the gate below froze the info bar at the boot value. */
+    if (raw)
+        lensinfo_set_aperture(raw);
+#else
     if (!CONTROL_BV)
     {
         lensinfo_set_aperture(raw);
     }
-    #ifdef FEATURE_EXPO_OVERRIDE
     else if (raw && !gui_menu_shown()
         #ifdef CONFIG_MOVIE_EXPO_OVERRIDE_DISABLE_SYNC_WITH_PROPS
         && !is_movie_mode()
@@ -1815,7 +1822,7 @@ PROP_HANDLER( PROP_APERTURE )
         bv_set_rawaperture(COERCE(raw, lens_info.raw_aperture_min, lens_info.raw_aperture_max));
     }
     bv_auto_update();
-    #endif
+#endif
     lens_display_set_dirty();
 }
 
@@ -1833,11 +1840,17 @@ PROP_HANDLER( PROP_APERTURE_AUTO )
             return;
     }
 
+#ifndef FEATURE_EXPO_OVERRIDE
+    /* Read-only port: follow Canon's metered aperture in Tv/P/Av/Auto. */
+    if (raw)
+        lensinfo_set_aperture(raw);
+#else
     if (!CONTROL_BV)
     {
         /* expo override turned off? */
         lensinfo_set_aperture(raw);
     }
+#endif
 
     lens_display_set_dirty();
 }
@@ -1856,14 +1869,20 @@ PROP_HANDLER( PROP_SHUTTER_AUTO )
             return;
     }
     
+#ifndef FEATURE_EXPO_OVERRIDE
+    /* Read-only port: follow Canon's metered shutter in Av/P/Auto. */
+    if (raw)
+        lensinfo_set_shutter(raw);
+#else
     if (!CONTROL_BV)
     {
         /* expo override turned off? */
         /* todo: double-check if it's still needed */
-        if (ABS(raw - lens_info.raw_shutter) > 3) 
+        if (ABS(raw - lens_info.raw_shutter) > 3)
             lensinfo_set_shutter(raw);
     }
-    
+#endif
+
     lens_display_set_dirty();
 }
 

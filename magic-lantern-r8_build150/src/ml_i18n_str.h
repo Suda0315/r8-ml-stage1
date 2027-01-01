@@ -319,5 +319,6 @@
 #define CN_CLOG2_APPROX_IS_A_CLOG3_CLOG2_LOOK_TONE_RE_ENCODE_ONLY_IT_DOES_NOT_ADD_DYNAMIC_RANGE_OR_RECOVER_CLIPPED_HIGHLIGHTS "CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光"  /* CLog2 近似仅重编码曲线，不增加宽容度，无法找回已过曝高光 */
 #define CN_TURN_THE_WAVEFORM_OVERLAY_ON_OR_OFF "开启或关闭波形图叠加"  /* 开启或关闭波形图叠加 */
 #define CN_TURN_THE_HISTOGRAM_OVERLAY_ON_OR_OFF "开启或关闭直方图叠加"  /* 开启或关闭直方图叠加 */
+#define CN_EXPO_PROPS_BV_SH_AP_FL "曝光属性(BV/快门/光圈/焦段)"  /* 曝光属性(BV/快门/光圈/焦段) */
 
 #endif

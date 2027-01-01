@@ -217,6 +217,17 @@ static void dump_rom_task(void* priv, int unused)
 }
 
 #ifdef CONFIG_DIGIC_8X
+/* v13: read-only exposure diagnostic for R8 info bar troubleshooting */
+static void show_expo_props(void * priv, int unused)
+{
+    NotifyBox(5000, "BV=%x Sh=%d Ap=%d FL=%d ISO=%d",
+        (unsigned int)CONTROL_BV,
+        lens_info.raw_shutter, lens_info.raw_aperture,
+        lens_info.focal_len, lens_info.iso);
+}
+#endif
+
+#ifdef CONFIG_DIGIC_8X
 /* v11: low-risk probe before the full dump - 8 MiB of ROM0 via 256 KiB heap chunks.
  * Verifies that ROM0_ADDR is readable through memcpy without touching ROM1/RAM4. */
 static void dump_rom_head_task(void* priv, int unused)
@@ -1183,6 +1194,13 @@ static struct menu_entry debug_menus[] = {
         .help = "ROM0.BIN:E0000000, ROM1.BIN:F0000000, RAM4.BIN"
     #endif
     },
+#ifdef CONFIG_DIGIC_8X
+    {
+        .name        = "Expo props (BV/Sh/Ap/FL)",
+        .select      = show_expo_props,
+        .help        = "Show CONTROL_BV and raw shutter/aperture/FL/ISO."
+    },
+#endif
 #ifdef CONFIG_DIGIC_8X
     {
         .name        = "Dump ROM0 head (8MB)",

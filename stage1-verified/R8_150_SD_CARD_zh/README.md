@@ -1,10 +1,10 @@
-# R8 1.5.0 魔灯 · 中文卡包（stage2-zh，v12）
+# R8 1.5.0 魔灯 · 中文卡包（stage2-zh，v13）
 
 中文白色 UI + 19 图标 + 胶片架视觉；**内部菜单 key、配置、`.en`、模块引用全保持英文不变**。
 
-## 当前构成（v12）
+## 当前构成（v13）
 
-- `autoexec.bin` 365,292 B（XOR=0，footer `E12FFF13`）；同版 `ML/MODULES/R8_150.sym`
+- `autoexec.bin` 369,344 B（MD5 `5A6B1246…`，XOR=0，footer `E12FFF13`）；同版 `ML/MODULES/R8_150.sym`（MD5 `F02B9A65…`）
 - 中文 UTF-8 直存（`src/rbf_font.c`），28×28 点阵按 Unicode 码点查表，**无 156 槽上限**；`tools/zh_map.json` → `tools/gen_i18n.py` 生成
 - 6 模块全部按同一套 `R8_150.sym` 重编，未定义符号缺失 0：
   - 基础 4：`batt_v` `fsgui` `looks` `lvlut`
@@ -71,3 +71,8 @@
 - `src/movtweaks.c` 新增 `Shutter Angle`（OFF/45/90/180/270/360°）：按 `角度/(360*fps)` 换算并调用 `lens_set_rawshutter()`；与 `Shutter Lock` 互斥；帧率变化或机身改动快门时自动重算，录制中不写。
 - `modules/lvlut/lvlut.c` 恢复 `Log curve = CLog2 approx (clog2.lut)`（index 1，0=look.lut，2=cube.lut），卡包补回 `clog2.lut/.prof/_tone.bin`；保留需显式 `Apply selected .lut` 的防误触设计。
 - 卡包补 `ogate.mo/.en` 与 `mlv_lite.mo/.en`，全部 6 模块用新 sym 重编；中文映射新增快门角、快门角帮助、CLog2 近似说明、波形/直方图 ON/OFF 等。
+
+## v13（2027-01-01）：修复信息条光圈/快门冻结与数值错误
+- 根因：R8 关闭 `FEATURE_EXPO_OVERRIDE`，但电影 LiveView 手动曝光下 `CONTROL_BV` 仍非 0。`src/lens.c` 中 `PROP_APERTURE`、`PROP_APERTURE_AUTO`、`PROP_SHUTTER_AUTO` 都被 `if (!CONTROL_BV)` 挡住；`PROP_SHUTTER` 的 read-only fallback 又排除了 Av/P。于是只有走 `PROP_LENS_DYNAMIC_DATA` 的焦段会变，光圈/快门冻结在开机值；电影模式快门经 APEX fallback 反算，数值也不对。
+- 修复：`#ifndef FEATURE_EXPO_OVERRIDE` 下四路属性全部 read-only 直更 `lens_info`（`if (raw)` 防 0 抹除），`FEATURE_EXPO_OVERRIDE` 分支原样保留；`src/debug.c` 新增 `Expo props (BV/Sh/Ap/FL)` 只读诊断项，显示 `CONTROL_BV` 与 raw 快门/光圈/焦段/ISO。
+- 同版新 `R8_150.sym`，6 模块全部按新 sym 重编，符号依赖缺失 0；中文映射新增诊断项名称。
