@@ -38,6 +38,10 @@
 - 字形码是单字节伪编码：任何按字节遍历/截断的代码都把它当一个字符处理，没问题；但不要对含中文的显示串做 `strlen` 当字符数用
 - 真机字距/换行需实拍确认；出现显示异常可整目录换回 `R8_150_SD_CARD_minimal`
 
+## 拷卡前先看卡
+
+先按 `stage1-verified/docs/R8_魔灯安装必看_注意事项.md` §6 查卡（FAT32 / 持续写速 / 用途），**再看选哪个卡包**：本目录为 4 模块中文日常包，不含 `ogate`；需要 Open Gate 24-30p 且卡为 V60+ FAT32 时改用 `R8_150_SD_CARD_bootfix/`（50/60p 档当前不可用，详见 §6.2）。
+
 ## 拷卡
 
 把本目录内容 robocopy 到卡根（先删原 `autoexec.bin` 与 `ML\`），然后 `Write-VolumeCache -DriveLetter <卡盘符>`。
