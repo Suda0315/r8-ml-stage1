@@ -2,92 +2,311 @@
 #ifndef ML_I18N_STR_H
 #define ML_I18N_STR_H
 
-#define CN_EXPO "\x81" "\x82"  /* 曝光 */
-#define CN_SHOOT "\x83" "\x84"  /* 拍摄 */
-#define CN_MOVIE "\x85" "\x86"  /* 视频 */
-#define CN_AUDIO "\x87" "\x86"  /* 音频 */
-#define CN_FOCUS "\x88" "\x89"  /* 对焦 */
-#define CN_OVERLAY "\x8a" "\x8b"  /* 叠加 */
-#define CN_DEBUG "\x8c" "\x8d"  /* 调试 */
-#define CN_PREFS "\x8e" "\x8f"  /* 设置 */
-#define CN_MYMENU "\x90" "\x91"  /* 常用 */
-#define CN_MOVIE_TWEAKS "\x85" "\x86" "\x92" "\x8c"  /* 视频微调 */
-#define CN_SHOOT_PREFERENCES "\x83" "\x84" "\x8e" "\x8f"  /* 拍摄设置 */
-#define CN_ML_INFO_BARS "\x93" "\x94" "\x95"  /* 信息条 */
-#define CN_CONFIG_AUTOSAVE "\x96" "\x97" "\x98" "\x99"  /* 自动保存 */
-#define CN_CONFIG_PRESET "\x9a" "\x8f" "\x9b" "\x8e"  /* 配置预设 */
-#define CN_CONFIG_OPTIONS "\x9a" "\x8f" "\x9c" "\x9d"  /* 配置选项 */
-#define CN_CUSTOMIZE_MENUS "\x9e" "\x9f" "\x96" "\xa0" "\xa1"  /* 菜单自定义 */
-#define CN_MENU_COLOURS "\x9e" "\x9f" "\x9a" "\xa2"  /* 菜单配色 */
-#define CN_MENU_STYLE "\x9e" "\x9f" "\xa3" "\xa4"  /* 菜单样式 */
-#define CN_CROP_FACTOR_DISPLAY "\xa5" "\xa6" "\xa7" "\xa8" "\xa9" "\xaa"  /* 裁切系数显示 */
-#define CN_FOCUS_DISTANCE_UNITS "\x88" "\x89" "\xab" "\xac"  /* 对焦距离 */
-#define CN_SCREENSHOT "\xad" "\xae"  /* 截图 */
-#define CN_SCREENSHOT_10S "\xad" "\xae" "10" "\xaf"  /* 截图10秒 */
-#define CN_AUDIO_METERS "\x87" "\x86" "\xb0" "\xb1"  /* 音频电平 */
-#define CN_AUTO_ETTR "\x96" "\x97" "ETTR"  /* 自动ETTR */
-#define CN_LEAVE_MENU "\xb2" "\xb3" "\x9e" "\x9f"  /* 退出菜单 */
-#define CN_ON "\xb4"  /* 开 */
-#define CN_OFF "\xb5"  /* 关 */
-#define CN_NONE "\xb6"  /* 无 */
-#define CN_AUTO "\x96" "\x97"  /* 自动 */
-#define CN_MANUAL "\xb7" "\x97"  /* 手动 */
-#define CN_ENABLE "\xb8" "\x91"  /* 启用 */
-#define CN_DISABLE "\xb9" "\x91"  /* 停用 */
-#define CN_DEFAULT "\xba" "\xbb"  /* 默认 */
-#define CN_FILM "\xbc" "\xbd"  /* 胶片 */
-#define CN_HELP "\xbe" "\xbf"  /* 帮助 */
-#define CN_MODULES "\xc0" "\xc1"  /* 模块 */
-#define CN_SCRIPTS "\xc2" "\xc3"  /* 脚本 */
-#define CN_VRAM "\xa9" "\x99"  /* 显存 */
-#define CN_TOP_RIGHT "\xc4" "\xc5"  /* 右上 */
-#define CN_TOP_LEFT "\xc6" "\xc5"  /* 左上 */
-#define CN_BOTTOM_RIGHT "\xc4" "\xc7"  /* 右下 */
-#define CN_BOTTOM_LEFT "\xc6" "\xc7"  /* 左下 */
-#define CN_SELECTED_ONLY "\xc8" "\xc9" "\x9c"  /* 仅所选 */
-#define CN_ALL_3_SAFE "\xca" "\xcb" "(" "\xcc" "\xca" ")"  /* 全部(安全) */
-#define CN_CONVERTED_CUBE_LUT "\xcd" "\xce" "\xcf" " (cube.lut)"  /* 转换后 (cube.lut) */
-#define CN_POSITION "\xd0" "\x8f"  /* 位置 */
-#define CN_DEBUG_HEX "\xd1" "\xd2" "\x8c" "\x8d"  /* 进制调试 */
-#define CN_BATTERY_LP_E17 "\xb0" "\xd3" " % (LP-E17)"  /* 电量 % (LP-E17) */
-#define CN_FILM_SIM "\xbc" "\xbd" "\xc0" "\xd4"  /* 胶片模拟 */
-#define CN_WB_KELVIN "\xd5" "\xb1" "\xd6" "\xd7" "\xa2" "\xd8"  /* 白平衡与色温 */
-#define CN_LIVEVIEW_FILM_BAR "\xd9" "\xda" "\xbc" "\xbd" "\x95"  /* 取景胶片条 */
-#define CN_LIVEVIEW_FILM_PILL "\xbc" "\xbd" "\xdb" "\xdc"  /* 胶片标签 */
-#define CN_FILM_SHELF_BUTTON "\xbc" "\xbd" "\xdd" "\xde" "\xdf"  /* 胶片架按键 */
-#define CN_M_FN_BUTTON "M-Fn" "\xde" "\xdf"  /* M-Fn按键 */
-#define CN_COLOUR_WHEEL "\xa2" "\xe0"  /* 色轮 */
-#define CN_GRAIN_HALATION "\xe1" "\xe2" "\x82" "\xe3"  /* 颗粒光晕 */
-#define CN_IN_SHUTTER_GRAIN_HALATION "\xe4" "\xe5" "\xe1" "\xe2"  /* 快门颗粒 */
-#define CN_GRAIN_LEVEL "\xe1" "\xe2" "\xe6" "\xe7"  /* 颗粒强度 */
-#define CN_HALATION_LEVEL "\x82" "\xe3" "\xe6" "\xe7"  /* 光晕强度 */
-#define CN_NO_FILM "\xb6" "\xbc" "\xbd"  /* 无胶片 */
-#define CN_LOOK "\xe8" "\xe9"  /* 外观 */
-#define CN_RELOAD_ML_FILM_FROM_SD "\xea" "\xeb" "\xbc" "\xbd" "\xec"  /* 重载胶片库 */
-#define CN_RESET_WB_SHIFT_TO_0_0 "\xea" "\x8f" "\xd5" "\xb1" "\xd6"  /* 重置白平衡 */
-#define CN_ASPECT_RATIO "\xed" "\xee" "\xef" "\xf0"  /* 画幅比例 */
-#define CN_FILM_SIM_TOOLS "\xbc" "\xbd" "\xc0" "\xd4" " / " "\xf1" "\xf2"  /* 胶片模拟 / 工具 */
-#define CN_PRESET_LOOKS "\x9b" "\x8e" "\xf3" "\xf4"  /* 预设滤镜 */
-#define CN_REALTIME_3D_LUT "\xf5" "\xf6" "LUT"  /* 实时LUT */
-#define CN_LOG_CURVE "\x88" "\xa8" "\xf7" "\xf8"  /* 对数曲线 */
-#define CN_APPLY_SELECTED_LUT "\xf9" "\x91" "\xc9" "\x9c" ".lut"  /* 应用所选.lut */
-#define CN_LUT_FILE_CUBE "LUT" "\xfa" "\xfb" "(.cube)"  /* LUT文件(.cube) */
-#define CN_RESCAN_ML_LUT "\xea" "\xfc" "LUT"  /* 重扫LUT */
-#define CN_APPLY_CUBE_CONVERT_HERE "\xf9" "\x91" ".cube(" "\xcd" "\xce" ")"  /* 应用.cube(转换) */
-#define CN_CONVERT_CUBE_CUBE_LUT "\xcd" "\xce" ".cube" "\xfd" ".lut"  /* 转换.cube为.lut */
-#define CN_CUBES_WRITTEN "\xfe" "\xff" "\xa8" "\xd3"  /* 已写数量 */
-#define CN_REVERT_TO_STOCK_CUBE "\x7f" "\x01" "\xba" "\xbb" "cube"  /* 恢复默认cube */
-#define CN_STATUS "\x02" "\x03"  /* 状态 */
-#define CN_FSGUI_HINT "\xc6" "\xc4" "\x9c" "\x04" "   SET" "\x98" "\x99" "   Q" "\xa6" "\xce" "   MENU" "\xb2" "\xb3"  /* 左右选择   SET保存   Q切换   MENU退出 */
-#define CN_FOLDER "\xfa" "\xfb" "\x05"  /* 文件夹 */
-#define CN_WAIT "\x06" "\x07"  /* 等待 */
-#define CN_FAILED "\x08" "\x0b"  /* 失败 */
-#define CN_NOT_APPLIED "\x0c" "\xf9" "\x91"  /* 未应用 */
-#define CN_TURN_ON_THE_MODULE_FSGUI_FILM_SIM_FIRST "\x0e" "\x0f" "\xb4" "\xb8" " fsgui " "\xbc" "\xbd" "\xc0" "\xd4"  /* 请先开启 fsgui 胶片模拟 */
-#define CN_NOT_WHILE_RECORDING "\x10" "\xd2" "\x11" "\x12" "\x13" "\x91"  /* 录制中不可用 */
-#define CN_READING_THE_FOLDER "\x14" "\xd9" "\xfa" "\xfb" "\x05" " ..."  /* 读取文件夹 ... */
-#define CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS "\x15" "\x16" "\x17" "\x18" "\xaf"  /* 首次需几秒 */
-#define CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS "\x19" ".cube" "\x1a" ".xmp" "\x1b" "\x1c" " ML/LOOKS"  /* 把.cube或.xmp放入 ML/LOOKS */
-#define CN_MENU_BACK "MENU " "\x1d" "\x1e"  /* MENU 返回 */
+#define CN_EXPO "曝光"  /* 曝光 */
+#define CN_SHOOT "拍摄"  /* 拍摄 */
+#define CN_MOVIE "视频"  /* 视频 */
+#define CN_AUDIO "音频"  /* 音频 */
+#define CN_FOCUS "对焦"  /* 对焦 */
+#define CN_OVERLAY "叠加"  /* 叠加 */
+#define CN_DEBUG "调试"  /* 调试 */
+#define CN_PREFS "设置"  /* 设置 */
+#define CN_MYMENU "常用"  /* 常用 */
+#define CN_MOVIE_TWEAKS "视频微调"  /* 视频微调 */
+#define CN_SHOOT_PREFERENCES "拍摄设置"  /* 拍摄设置 */
+#define CN_ML_INFO_BARS "信息条"  /* 信息条 */
+#define CN_CONFIG_AUTOSAVE "自动保存"  /* 自动保存 */
+#define CN_CONFIG_PRESET "配置预设"  /* 配置预设 */
+#define CN_CONFIG_OPTIONS "配置选项"  /* 配置选项 */
+#define CN_CUSTOMIZE_MENUS "菜单自定义"  /* 菜单自定义 */
+#define CN_MENU_COLOURS "菜单配色"  /* 菜单配色 */
+#define CN_MENU_STYLE "菜单样式"  /* 菜单样式 */
+#define CN_CROP_FACTOR_DISPLAY "裁切系数显示"  /* 裁切系数显示 */
+#define CN_FOCUS_DISTANCE_UNITS "对焦距离"  /* 对焦距离 */
+#define CN_SCREENSHOT "截图"  /* 截图 */
+#define CN_SCREENSHOT_10S "截图10秒"  /* 截图10秒 */
+#define CN_AUDIO_METERS "音频电平"  /* 音频电平 */
+#define CN_AUTO_ETTR "自动ETTR"  /* 自动ETTR */
+#define CN_LEAVE_MENU "退出菜单"  /* 退出菜单 */
+#define CN_ON "开"  /* 开 */
+#define CN_OFF "关"  /* 关 */
+#define CN_NONE "无"  /* 无 */
+#define CN_AUTO "自动"  /* 自动 */
+#define CN_MANUAL "手动"  /* 手动 */
+#define CN_ENABLE "启用"  /* 启用 */
+#define CN_DISABLE "停用"  /* 停用 */
+#define CN_DEFAULT "默认"  /* 默认 */
+#define CN_FILM "胶片"  /* 胶片 */
+#define CN_HELP "帮助"  /* 帮助 */
+#define CN_MODULES "模块"  /* 模块 */
+#define CN_SCRIPTS "脚本"  /* 脚本 */
+#define CN_VRAM "显存"  /* 显存 */
+#define CN_EMPTY "(空)"  /* (空) */
+#define CN_AF_MF "AF/MF"  /* AF/MF */
+#define CN_ALO_HTP "ALO/HTP"  /* ALO/HTP */
+#define CN_ACTIVE_STYLE "当前风格"  /* 当前风格 */
+#define CN_APERTURE "光圈"  /* 光圈 */
+#define CN_BATTERY "电池"  /* 电池 */
+#define CN_CENTER_SELECTION "中央选择"  /* 中央选择 */
+#define CN_CIRCLE_OF_CONFUSION "弥散圆"  /* 弥散圆 */
+#define CN_CLIP_WARNING "过曝提示"  /* 过曝提示 */
+#define CN_CLOCK "时钟"  /* 时钟 */
+#define CN_COLOR_TONE "色调"  /* 色调 */
+#define CN_CONTRAST "对比度"  /* 对比度 */
+#define CN_CROPMARKS "裁切框"  /* 裁切框 */
+#define CN_DOF_SETTINGS "景深设置"  /* 景深设置 */
+#define CN_DOF_FORMULA "景深公式"  /* 景深公式 */
+#define CN_DOF_INFO_IN_LIVEVIEW "取景景深信息"  /* 取景景深信息 */
+#define CN_DISABLE_ALL_MODULES "停用全部模块"  /* 停用全部模块 */
+#define CN_DISP_PRESET "显示预设"  /* 显示预设 */
+#define CN_EV_INDIC "EV 指示"  /* EV 指示 */
+#define CN_EXPO_OVERRIDE "曝光覆盖"  /* 曝光覆盖 */
+#define CN_EXPOSURE_COMPENSATION "曝光补偿"  /* 曝光补偿 */
+#define CN_EXTENDER "增距镜"  /* 增距镜 */
+#define CN_FALSE_COLOR "伪色"  /* 伪色 */
+#define CN_FOCAL_LEN "焦距"  /* 焦距 */
+#define CN_FOCUS_PATTERNS "对焦图样"  /* 对焦图样 */
+#define CN_FOCUS_PEAK "峰值对焦"  /* 峰值对焦 */
+#define CN_FOCUS_DIST "对焦距离"  /* 对焦距离 */
+#define CN_FORCE_LIVEVIEW "强制取景"  /* 强制取景 */
+#define CN_FREE_MEMORY "可用内存"  /* 可用内存 */
+#define CN_FREE_SPACE "剩余空间"  /* 剩余空间 */
+#define CN_GHOST_IMAGE "重影"  /* 重影 */
+#define CN_GLOBAL_DRAW "全局叠加"  /* 全局叠加 */
+#define CN_GRADUAL_EXPOSURE "渐变曝光"  /* 渐变曝光 */
+#define CN_HISTOGRAM "直方图"  /* 直方图 */
+#define CN_HISTOGRAM_TYPE "直方图类型"  /* 直方图类型 */
+#define CN_HORIZONTAL_SELECTION "横向选择"  /* 横向选择 */
+#define CN_INTERVALOMETER "定时拍摄"  /* 定时拍摄 */
+#define CN_INTERVALOMETER_SCRIPT "定时脚本"  /* 定时脚本 */
+#define CN_KEY_SHORTCUTS "快捷键"  /* 快捷键 */
+#define CN_LENS_ID "镜头 ID"  /* 镜头 ID */
+#define CN_LENS_INFO_PREFS "镜头信息设置"  /* 镜头信息设置 */
+#define CN_LENS_INFO "镜头信息"  /* 镜头信息 */
+#define CN_LEVEL_INDICATOR "水平仪"  /* 水平仪 */
+#define CN_LOAD_MODULES_AFTER_CRASH "崩溃后加载模块"  /* 崩溃后加载模块 */
+#define CN_ML_EXPOSURE_CONTROL "ML 曝光控制"  /* ML 曝光控制 */
+#define CN_MVI_NUMBER "MVI 编号"  /* MVI 编号 */
+#define CN_MAGIC_ZOOM "放大对焦"  /* 放大对焦 */
+#define CN_MEMORY_PATCHES "内存补丁"  /* 内存补丁 */
+#define CN_MODE "模式"  /* 模式 */
+#define CN_MODULE "模块"  /* 模块 */
+#define CN_MODULE_INFO "模块信息"  /* 模块信息 */
+#define CN_MODULES_DEBUG "模块调试"  /* 模块调试 */
+#define CN_MOVIE_RECORD "视频录制"  /* 视频录制 */
+#define CN_NAME "名称"  /* 名称 */
+#define CN_PIC_QUALITY "照片质量"  /* 照片质量 */
+#define CN_PIC_STYLE "照片风格"  /* 照片风格 */
+#define CN_PICS_AT_ONCE "连拍张数"  /* 连拍张数 */
+#define CN_PICTURE_STYLE "照片风格"  /* 照片风格 */
+#define CN_PRESS_Q_PLAY "按 Q / 播放"  /* 按 Q / 播放 */
+#define CN_RAW_EV_INDICATOR "RAW EV 指示"  /* RAW EV 指示 */
+#define CN_REC_KEY "录制键"  /* 录制键 */
+#define CN_RACK_FOCUS "跟焦"  /* 跟焦 */
+#define CN_RESTORE_ML_DEFAULTS "恢复默认设置"  /* 恢复默认设置 */
+#define CN_SET_MAIN_DIAL "SET / 主拨轮"  /* SET / 主拨轮 */
+#define CN_SET_AT_STARTUP "启动时 SET"  /* 启动时 SET */
+#define CN_SATURATION "饱和度"  /* 饱和度 */
+#define CN_SAVE_CONFIG_NOW "立即保存设置"  /* 立即保存设置 */
+#define CN_SCALING "缩放"  /* 缩放 */
+#define CN_SERIAL_NUM "序列号"  /* 序列号 */
+#define CN_SHARPNESS_FINENESS "锐度精细度"  /* 锐度精细度 */
+#define CN_SHARPNESS_STRENGTH "锐度强度"  /* 锐度强度 */
+#define CN_SHARPNESS_THRESHOLD "锐度阈值"  /* 锐度阈值 */
+#define CN_SHORTCUT_KEYS "快捷键"  /* 快捷键 */
+#define CN_SHOW_OVERLAY_FPS "显示叠加帧率"  /* 显示叠加帧率 */
+#define CN_SHOW_CONSOLE "显示控制台"  /* 显示控制台 */
+#define CN_SHOW_HIDDEN_MODULES "显示隐藏模块"  /* 显示隐藏模块 */
+#define CN_SHOW_IN_PLAY_MODE "播放模式显示"  /* 播放模式显示 */
+#define CN_SHOW_IN_PHOTO_MODE "照片模式显示"  /* 照片模式显示 */
+#define CN_SHUTTER_COUNT "快门次数"  /* 快门次数 */
+#define CN_SMOOTH_SCROLLING "平滑滚动"  /* 平滑滚动 */
+#define CN_SPOT_POSITION "测光点位置"  /* 测光点位置 */
+#define CN_SPOTMETER "点测光"  /* 点测光 */
+#define CN_SPOTMETER_UNIT "测光单位"  /* 测光单位 */
+#define CN_START_AFTER "延迟开始"  /* 延迟开始 */
+#define CN_START_TRIGGER "开始触发"  /* 开始触发 */
+#define CN_STOP_AFTER "延迟停止"  /* 延迟停止 */
+#define CN_TAKE_A_PIC_EVERY "拍摄间隔"  /* 拍摄间隔 */
+#define CN_TEMPERATURE "温度"  /* 温度 */
+#define CN_TOTAL_SHOTS "总拍摄数"  /* 总拍摄数 */
+#define CN_TOUCH_IN_MENU "菜单触控"  /* 菜单触控 */
+#define CN_TOUCH_LOG "触控日志"  /* 触控日志 */
+#define CN_UV_SCALING "UV 缩放"  /* UV 缩放 */
+#define CN_USE_AUTOFOCUS "使用自动对焦"  /* 使用自动对焦 */
+#define CN_VECTORSCOPE "矢量图"  /* 矢量图 */
+#define CN_VERSION "版本"  /* 版本 */
+#define CN_VERTICAL_SELECTION "纵向选择"  /* 纵向选择 */
+#define CN_WAVEFORM "波形图"  /* 波形图 */
+#define CN_WAVEFORM_SIZE "波形尺寸"  /* 波形尺寸 */
+#define CN_WHITE_BALANCE "白平衡"  /* 白平衡 */
+#define CN_SHOW_OVERLAY "显示叠加"  /* 显示叠加 */
+#define CN_GLOBAL_DRAW_SETTING "全局叠加设置"  /* 全局叠加设置 */
+#define CN_MENU_PREFERENCES "菜单偏好"  /* 菜单偏好 */
+#define CN_START_IN_MYMENU "从常用菜单启动"  /* 从常用菜单启动 */
+#define CN_SET_ACTION "SET 动作"  /* SET 动作 */
+#define CN_PLAYBACK_PREFERENCES "回放偏好"  /* 回放偏好 */
+#define CN_MOVIE_PREFERENCES "视频偏好"  /* 视频偏好 */
+#define CN_AUDIO_PREFERENCES "音频偏好"  /* 音频偏好 */
+#define CN_FOCUS_PREFERENCES "对焦偏好"  /* 对焦偏好 */
+#define CN_DISPLAY_PREFERENCES "显示偏好"  /* 显示偏好 */
+#define CN_CONFIG_PREFERENCES "配置偏好"  /* 配置偏好 */
+#define CN_DEBUG_PREFERENCES "调试偏好"  /* 调试偏好 */
+#define CN_SYNC_TO_CAMERA "同步相机"  /* 同步相机 */
+#define CN_TOP_RIGHT "右上"  /* 右上 */
+#define CN_TOP_LEFT "左上"  /* 左上 */
+#define CN_BOTTOM_RIGHT "右下"  /* 右下 */
+#define CN_BOTTOM_LEFT "左下"  /* 左下 */
+#define CN_SELECTED_ONLY "仅所选"  /* 仅所选 */
+#define CN_ALL_3_SAFE "全部(安全)"  /* 全部(安全) */
+#define CN_CONVERTED_CUBE_LUT "转换后 (cube.lut)"  /* 转换后 (cube.lut) */
+#define CN_DISABLED "停用"  /* 停用 */
+#define CN_ENABLED "启用"  /* 启用 */
+#define CN_CANON "佳能"  /* 佳能 */
+#define CN_CLASSIC "经典"  /* 经典 */
+#define CN_SIDEBAR "侧栏"  /* 侧栏 */
+#define CN_SMALL "小"  /* 小 */
+#define CN_LARGE "大"  /* 大 */
+#define CN_SIMPLE "简洁"  /* 简洁 */
+#define CN_DYNAMIC_RANGE "动态范围"  /* 动态范围 */
+#define CN_BANDING_DETECTION "条纹检测"  /* 条纹检测 */
+#define CN_DIFFRACTION_AWARE "衍射补偿"  /* 衍射补偿 */
+#define CN_ETTR_HINT "ETTR 提示"  /* ETTR 提示 */
+#define CN_EDIT_IN_LIVEVIEW "取景中编辑"  /* 取景中编辑 */
+#define CN_EDIT_VALUES "编辑数值"  /* 编辑数值 */
+#define CN_OPEN_SUBMENU "打开子菜单"  /* 打开子菜单 */
+#define CN_FILE_LIST "文件列表"  /* 文件列表 */
+#define CN_ON_35MM_EQ "开(等效35mm)"  /* 开(等效35mm) */
+#define CN_TAKE_A_PIC "拍一张"  /* 拍一张 */
+#define CN_HALF_SHUTTER "半按快门"  /* 半按快门 */
+#define CN_CONTEXT_HELP "上下文帮助"  /* 上下文帮助 */
+#define CN_TOUCH "触控"  /* 触控 */
+#define CN_MS "毫秒"  /* 毫秒 */
+#define CN_POSITION "位置"  /* 位置 */
+#define CN_DEBUG_HEX "进制调试"  /* 进制调试 */
+#define CN_BATTERY_LP_E17 "电量 % (LP-E17)"  /* 电量 % (LP-E17) */
+#define CN_FILM_SIM "胶片模拟"  /* 胶片模拟 */
+#define CN_WB_KELVIN "白平衡与色温"  /* 白平衡与色温 */
+#define CN_LIVEVIEW_FILM_BAR "取景胶片条"  /* 取景胶片条 */
+#define CN_LIVEVIEW_FILM_PILL "胶片标签"  /* 胶片标签 */
+#define CN_FILM_SHELF_BUTTON "胶片架按键"  /* 胶片架按键 */
+#define CN_M_FN_BUTTON "M-Fn按键"  /* M-Fn按键 */
+#define CN_COLOUR_WHEEL "色轮"  /* 色轮 */
+#define CN_GRAIN_HALATION "颗粒光晕"  /* 颗粒光晕 */
+#define CN_IN_SHUTTER_GRAIN_HALATION "快门颗粒"  /* 快门颗粒 */
+#define CN_GRAIN_LEVEL "颗粒强度"  /* 颗粒强度 */
+#define CN_HALATION_LEVEL "光晕强度"  /* 光晕强度 */
+#define CN_NO_FILM "无胶片"  /* 无胶片 */
+#define CN_LOOK "外观"  /* 外观 */
+#define CN_RELOAD_ML_FILM_FROM_SD "重载胶片库"  /* 重载胶片库 */
+#define CN_RESET_WB_SHIFT_TO_0_0 "重置白平衡"  /* 重置白平衡 */
+#define CN_ASPECT_RATIO "画幅比例"  /* 画幅比例 */
+#define CN_FILM_SIM_TOOLS "胶片模拟 / 工具"  /* 胶片模拟 / 工具 */
+#define CN_PRESET_LOOKS "预设滤镜"  /* 预设滤镜 */
+#define CN_REALTIME_3D_LUT "实时LUT"  /* 实时LUT */
+#define CN_LOG_CURVE "对数曲线"  /* 对数曲线 */
+#define CN_APPLY_SELECTED_LUT "应用所选.lut"  /* 应用所选.lut */
+#define CN_LUT_FILE_CUBE "LUT文件(.cube)"  /* LUT文件(.cube) */
+#define CN_RESCAN_ML_LUT "重扫LUT"  /* 重扫LUT */
+#define CN_APPLY_CUBE_CONVERT_HERE "应用.cube(转换)"  /* 应用.cube(转换) */
+#define CN_CONVERT_CUBE_CUBE_LUT "转换.cube为.lut"  /* 转换.cube为.lut */
+#define CN_CUBES_WRITTEN "已写数量"  /* 已写数量 */
+#define CN_REVERT_TO_STOCK_CUBE "恢复默认cube"  /* 恢复默认cube */
+#define CN_STATUS "状态"  /* 状态 */
+#define CN_FSGUI_HINT "左右选择   SET保存   Q切换   MENU退出"  /* 左右选择   SET保存   Q切换   MENU退出 */
+#define CN_FOLDER "文件夹"  /* 文件夹 */
+#define CN_WAIT "等待"  /* 等待 */
+#define CN_FAILED "失败"  /* 失败 */
+#define CN_NOT_APPLIED "未应用"  /* 未应用 */
+#define CN_TURN_ON_THE_MODULE_FSGUI_FILM_SIM_FIRST "请先开启 fsgui 胶片模拟"  /* 请先开启 fsgui 胶片模拟 */
+#define CN_NOT_WHILE_RECORDING "录制中不可用"  /* 录制中不可用 */
+#define CN_READING_THE_FOLDER "读取文件夹 ..."  /* 读取文件夹 ... */
+#define CN_THE_FIRST_TIME_TAKES_A_FEW_SECONDS "首次需几秒"  /* 首次需几秒 */
+#define CN_COPY_CUBE_OR_LIGHTROOM_XMP_FILES_TO_ML_LOOKS "把.cube或.xmp放入 ML/LOOKS"  /* 把.cube或.xmp放入 ML/LOOKS */
+#define CN_ZEBRA "斑马纹"  /* 斑马纹 */
+#define CN_ZEBRA_LEVEL "斑马纹阈值"  /* 斑马纹阈值 */
+#define CN_PLAYBACK "回放"  /* 回放 */
+#define CN_SELECT_A_SOUND "选择音效"  /* 选择音效 */
+#define CN_TEST_SOUND "试听音效"  /* 试听音效 */
+#define CN_SOUND_EFFECTS "音效"  /* 音效 */
+#define CN_MENU_BACK "MENU 返回"  /* MENU 返回 */
+#define CN_THIS_FEATURE_ONLY_WORKS_IN_MOVIE_MODE "仅视频模式可用"  /* 仅视频模式可用 */
+#define CN_THIS_FEATURE_ONLY_WORKS_IN_PHOTO_MODE "仅照片模式可用"  /* 仅照片模式可用 */
+#define CN_THIS_FEATURE_ONLY_WORKS_IN_LIVEVIEW "仅取景模式可用"  /* 仅取景模式可用 */
+#define CN_THIS_FEATURE_DOES_NOT_WORK_IN_LIVEVIEW "取景模式下不可用"  /* 取景模式下不可用 */
+#define CN_THIS_FEATURE_REQUIRES_AUTOFOCUS_ENABLED "需开启自动对焦"  /* 需开启自动对焦 */
+#define CN_THIS_FEATURE_REQUIRES_MANUAL_FOCUS "需手动对焦"  /* 需手动对焦 */
+#define CN_SET_AF_TO_HALF_SHUTTER_FROM_CANON_MENU_CFN_CUSTOM_CTRL_OR_USE_MF "请在佳能菜单将 AF 设为半按快门，或使用 MF"  /* 请在佳能菜单将 AF 设为半按快门，或使用 MF */
+#define CN_SET_AF_TO_BACK_BTN_FROM_CANON_MENU_CFN_CUSTOM_CTRL_OR_USE_MF "请在佳能菜单将 AF 设为 AF-ON(*)，或使用 MF"  /* 请在佳能菜单将 AF 设为 AF-ON(*)，或使用 MF */
+#define CN_SET_AF_TO_HALF_SHUTTER_FROM_CANON_MENU_CFN_CUSTOM_CTRL "请在佳能菜单将 AF 设为半按快门"  /* 请在佳能菜单将 AF 设为半按快门 */
+#define CN_SET_AF_TO_BACK_BTN_FROM_CANON_MENU_CFN_CUSTOM_CTRL "请在佳能菜单将 AF 设为 AF-ON(*)"  /* 请在佳能菜单将 AF 设为 AF-ON(*) */
+#define CN_THIS_FEATURE_REQUIRES_A_CHIPPED_ELECTRONIC_LENS "需带电子触点的镜头"  /* 需带电子触点的镜头 */
+#define CN_THIS_FEATURE_REQUIRES_MANUAL_M_MODE "需切换到 M 档"  /* 需切换到 M 档 */
+#define CN_THIS_FEATURE_REQUIRES_MANUAL_ISO "需手动 ISO"  /* 需手动 ISO */
+#define CN_SOUND_RECORDING_WAS_DISABLED_BY_FPS_OVERRIDE "录音已被 FPS 覆盖关闭"  /* 录音已被 FPS 覆盖关闭 */
+#define CN_SOUND_RECORDING_IS_DISABLED_ENABLE_IT_FROM_CANON_MENU "录音已关闭，请在佳能菜单开启"  /* 录音已关闭，请在佳能菜单开启 */
+#define CN_DISABLE_SOUND_RECORDING_FROM_CANON_MENU "请在佳能菜单关闭录音"  /* 请在佳能菜单关闭录音 */
+#define CN_THIS_FEATURE_REQUIRES_MOVIE_SERVO_AF_ENABLED "需开启视频伺服 AF"  /* 需开启视频伺服 AF */
+#define CN_THIS_FEATURE_REQUIRES_CONTINUOUS_AF_ENABLED "需开启连续 AF"  /* 需开启连续 AF */
+#define CN_THIS_FEATURE_REQUIRES_MOVIE_SERVO_AF_DISABLED "需关闭视频伺服 AF"  /* 需关闭视频伺服 AF */
+#define CN_THIS_FEATURE_REQUIRES_CONTINUOUS_AF_DISABLED "需关闭连续 AF"  /* 需关闭连续 AF */
+#define CN_THIS_FEATURE_WORKS_BEST_WITH_GLOBALDRAW_ENABLED "建议开启 Global Draw"  /* 建议开启 Global Draw */
+#define CN_THIS_FEATURE_WORKS_BEST_IN_MOVIE_MODE "建议视频模式使用"  /* 建议视频模式使用 */
+#define CN_THIS_FEATURE_WORKS_BEST_IN_PHOTO_MODE "建议照片模式使用"  /* 建议照片模式使用 */
+#define CN_THIS_FEATURE_WORKS_BEST_IN_LIVEVIEW "建议取景模式使用"  /* 建议取景模式使用 */
+#define CN_THIS_FEATURE_WORKS_BEST_OUTSIDE_LIVEVIEW "建议退出取景使用"  /* 建议退出取景使用 */
+#define CN_THIS_FEATURE_WORKS_BEST_WITH_AUTOFOCUS_ENABLED "建议开启自动对焦"  /* 建议开启自动对焦 */
+#define CN_THIS_FEATURE_WORKS_BEST_WITH_MANUAL_FOCUS "建议手动对焦"  /* 建议手动对焦 */
+#define CN_THIS_FEATURE_WORKS_BEST_IN_MANUAL_M_MODE "建议 M 档使用"  /* 建议 M 档使用 */
+#define CN_THIS_FEATURE_WORKS_BEST_WITH_MANUAL_ISO "建议手动 ISO"  /* 建议手动 ISO */
+#define CN_GLOBALDRAW_IS_DISABLED_CHECK_YOUR_SETTINGS "Global Draw 已停用，请检查设置"  /* Global Draw 已停用，请检查设置 */
+#define CN_GLOBALDRAW_IS_OFF "Global Draw 未开启"  /* Global Draw 未开启 */
+#define CN_EXPSIM_IS_OFF "ExpSim 未开启"  /* ExpSim 未开启 */
+#define CN_DISPLAY_GAIN_IS_ACTIVE "显示增益已启用"  /* 显示增益已启用 */
+#define CN_PLEASE_TURN_ON_GLOBAL_DRAW_FIRST "请先开启全局叠加"  /* 请先开启全局叠加 */
+#define CN_TURN_OFF_LIVEVIEW_FIRST "请先退出取景"  /* 请先退出取景 */
+#define CN_PLEASE_PRESS_MENU_TO_EXIT "请按 MENU 退出"  /* 请按 MENU 退出 */
+#define CN_STARTUP_SOUND "开机音效"  /* 开机音效 */
+#define CN_SHUTTER_SOUND "快门音效"  /* 快门音效 */
+#define CN_HALF_SHUTTER_SOUND "半按音效"  /* 半按音效 */
+#define CN_RESCAN_ML_SOUNDS "重扫音效"  /* 重扫音效 */
+#define CN_BAT_TAT_VA_CHON_CLIP_PHAT_KHI_KHOI_DONG_MAY "开关并选开机音效"  /* 开关并选开机音效 */
+#define CN_BAT_TAT_VA_CHON_CLIP_CHO_MAN_TRAP "开关并选快门音效"  /* 开关并选快门音效 */
+#define CN_BAT_TAT_VA_CHON_CLIP_CHO_NUA_SHUTTER_AF "开关并选半按音效"  /* 开关并选半按音效 */
+#define CN_TANG_GIAM_AM_LUONG_KHI_NAP_CLIP "调整播放音量"  /* 调整播放音量 */
+#define CN_QUET_LAI_THU_MUC_ML_SOUNDS_SAU_KHI_COPY_THEM_FILE_WAV "复制 WAV 后重扫目录"  /* 复制 WAV 后重扫目录 */
+#define CN_PHAT_CLIP_KHI_NHAN_NUA_SHUTTER_AF "半按快门时播放"  /* 半按快门时播放 */
+#define CN_CHON_FILE_WAV_CHO_NUA_SHUTTER_MAC_DINH_CLIP_MAN_TRAP "选半按 WAV，默认同快门"  /* 选半按 WAV，默认同快门 */
+#define CN_NGHE_THU_CLIP_NUA_SHUTTER "试听半按音效"  /* 试听半按音效 */
+#define CN_THAY_TIENG_MAN_TRAP_CUA_CANON_BANG_CLIP_ML_SOUNDS "用音效替换佳能快门音"  /* 用音效替换佳能快门音 */
+#define CN_CHON_FILE_WAV_TRONG_ML_SOUNDS_CHO_MAN_TRAP "选快门音效 WAV"  /* 选快门音效 WAV */
+#define CN_NGHE_THU_CLIP_MAN_TRAP "试听快门音效"  /* 试听快门音效 */
+#define CN_NAP_CLIP_VA_THAY_SLOT_AUDIOSE_NGAY_KHONG_CAN_REBOOT "立即载入并替换，无需重启"  /* 立即载入并替换，无需重启 */
+#define CN_PHAT_CLIP_KHI_BAT_MAY_DOC_TU_SD_LUC_BOOT_PHAT_O_TICK_DAU "开机播放(从卡读取)"  /* 开机播放(从卡读取) */
+#define CN_CHON_FILE_WAV_TRONG_ML_SOUNDS_CHO_STARTUP "选开机音效 WAV"  /* 选开机音效 WAV */
+#define CN_NGHE_THU_CLIP_STARTUP "试听开机音效"  /* 试听开机音效 */
+#define CN_AUDIOSE_STOP_RECORDING_FIRST "录制中不可用"  /* 录制中不可用 */
+#define CN_AUDIOSE_CANNOT_READ_CLIP "读取音效失败"  /* 读取音效失败 */
+#define CN_AUDIOSE_CANNOT_READ_STARTUP_CLIP "读取开机音效失败"  /* 读取开机音效失败 */
+#define CN_NO_WAV_IN_ML_SOUNDS "目录无 WAV"  /* 目录无 WAV */
+#define CN_READING_ML_SOUNDS "读取音效..."  /* 读取音效... */
+#define CN_LUT_STOP_RECORDING_FIRST "录制中不可用"  /* 录制中不可用 */
+#define CN_TONE_CURVE_STOP_RECORDING_FIRST "录制中不可用"  /* 录制中不可用 */
+#define CN_TONE_CURVE_WAS_REPLACED_BY_THE_CAMERA_NOT_REVERTED "曲线已被相机替换，未还原"  /* 曲线已被相机替换，未还原 */
+#define CN_TONE_CURVE_IS_APPLIED_REVERT_IT_FIRST_DOUBLE_TRANSFORM "已应用曲线，请先还原"  /* 已应用曲线，请先还原 */
+#define CN_LUT_FILE_BAD_SEE_LVLUT_LOG "LUT 文件错误(见日志)"  /* LUT 文件错误(见日志) */
+#define CN_LUT_WAS_BAKED_FOR_ANOTHER_CUBE "LUT 与当前 cube 不匹配"  /* LUT 与当前 cube 不匹配 */
+#define CN_LUT_PAYLOAD_REJECTED_NOT_A_CUBE "LUT 数据无效(非 cube)"  /* LUT 数据无效(非 cube) */
+#define CN_LUT_APPLY_FAILED_VERIFICATION_REVERTED "应用校验失败，已还原"  /* 应用校验失败，已还原 */
+#define CN_WRITE_FAILED_ML_LUT_CUBE_LUT "写入失败: ML/LUT/cube.lut"  /* 写入失败: ML/LUT/cube.lut */
+#define CN_CONVERT_FAILED_SEE_LVLUT_LOG "转换失败(见日志)"  /* 转换失败(见日志) */
+#define CN_WHICH_LUT_THE_APPLY_SELECTED_LUT_ACTION_USES "指定应用哪个 .lut 文件"  /* 指定应用哪个 .lut 文件 */
+#define CN_WRITE_THE_GENERATED_CUBE_OVER_THE_SELECTED_STOCK_CUBE "覆盖所选内置 cube"  /* 覆盖所选内置 cube */
+#define CN_PICK_THE_CUBE_THAT_APPLY_CUBE_CONVERTS_FILES_IN_ML_LUT "选择要转换的 .cube"  /* 选择要转换的 .cube */
+#define CN_READ_THE_CUBE_LIST_AGAIN_AFTER_COPYING_A_FILE_TO_ML_LUT "重新扫描 .cube 列表"  /* 重新扫描 .cube 列表 */
+#define CN_READ_THE_SELECTED_CUBE_LUT_FILE_AND_APPLY_IT_NO_PC_STEP "读取所选 .cube 并直接应用"  /* 读取所选 .cube 并直接应用 */
+#define CN_CONVERT_THE_CUBE_TO_ML_LUT_CUBE_LUT_WITHOUT_APPLYING_IT "仅转换 .cube，不应用"  /* 仅转换 .cube，不应用 */
+#define CN_FOR_CUBE_SOURCES_WRITE_ALL_THREE_STOCK_CUBES_OR_ONLY_LVLUT_CUBE "写入内置 cube 或 lvlut.cube"  /* 写入内置 cube 或 lvlut.cube */
+#define CN_LVLUT_REFUSED_RECORDING_IN_PROGRESS "录制中禁止操作"  /* 录制中禁止操作 */
+#define CN_SHOW_RAW_PROP_BATTERY_REPORT_DEBUG_VALUES "显示电池调试原始值"  /* 显示电池调试原始值 */
 
 #endif

@@ -4,7 +4,7 @@
 
 ## 变化
 
-- `autoexec.bin` 328,448 B（XOR=0，footer `E12FFF13` 一致）
+- `autoexec.bin` 365,504 B（XOR=0，footer `E12FFF13` 一致）
   - `src/rbf_font.c`：1 字节伪编码 CJK 渲染，28×28 黑体点阵内嵌 core
   - `src/menu.c`：`info->name` / `info->value` / `pickbox_string` / `print_help_line` 接入显示映射，未命中保留英文兜底
   - `src/ml_icons.h` + `src/menu_sidebar_r.c`：侧栏菜单行首 24px 单色图标（8 枚：胶片/滤镜/LUT/电量/白平衡/勾/沙漏/叉），tab 与顶栏标题中文；行文字统一右移 30px 留图标栏
@@ -68,3 +68,12 @@
 - 顶部 tab 图标补全：Overlay 眼睛 / Movie Tweaks 齿轮 / Movie 立方 / Film 胶卷 / Audio 柱状 / Expo 太阳 / Prefs 齿轮 / Modules 滤镜 / Scripts 文档 / VRAM 柱状 / Help 信息 / Debug 齿轮，未知 tab 兜底圆点；超过 7 个 tab 自动窗口滚动（左右三角提示）。
 - 排版：面包屑 y=51（28px 字底 79，卡片上沿 82 不再压字）；卡片 y=82..414；行起点 86，6 行到 410；底栏分隔线 418，两行帮助 420/450..478，第二行不再被屏幕底截断。
 - 中文映射：删除已移除的 CLog2 四条旧翻译腾出字位，新增 Help 帮助 / Modules 模块 / Scripts 脚本 / VRAM 显存；字库 155/156。
+
+## v11 ROM0 读取探测项（2027-01-01）
+- `src/debug.c` 新增 `Dump ROM0 head (8MB)`：在 Debug 菜单中，按 32×256 KiB 堆缓冲分段读 `0xE0000000` 起 8MB，写 `ML/LOGS/ROM0_HEAD.BIN`；屏幕显示 `ROM0 head: i/32` 与 `ROM0 head done`。
+- 用途：在跑全量 `Dump ROM and RAM`（64MB ROM0 + 64MB ROM1 + 256MB RAM4 = 384MB）前，先验证 DIGIC X 上 ROM0 可被 memcpy 读出并写卡，降低死机风险。
+- 未改动原有 `Dump ROM and RAM` 任务、4 个模块与拍摄逻辑。
+
+## v11b 修复信息条 SYM_* 符号变 '?'（UTF-8 回归）
+- 根因：v9 改 UTF-8 后 `ml_utf8_next()` 把非合法 UTF-8 起始字节（0x80..0xBF）一律返回 '?'，导致 `src/bmp.h` 的单字节 `SYM_*` 符号全坏：`SYM_ISO`(0x80)、`SYM_F_SLASH`(0x81)→`?5.6`、`SYM_1_SLASH`(0x82)→`?1/xxx`、`SYM_DEGREE`(0x83)、`SYM_PLUSMINUS`(0x85) 等。
+- 修复：`ml_utf8_next()` 对非 UTF-8 起始字节返回原字节（保留单字节符号直通），合法 UTF-8 多字节解码不变；不改任何中文映射或菜单布局。

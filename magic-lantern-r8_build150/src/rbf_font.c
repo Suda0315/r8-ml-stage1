@@ -18,7 +18,7 @@ extern uint32_t ml_refresh_display_needed;
 
 static int rbf_font_load(char *file, font* f, int maxchar);
 static inline int rbf_font_height(font *rbf_font);
-static inline int rbf_char_width(font *rbf_font, int ch);
+static inline int rbf_char_width(font *rbf_font, uint32_t cp);
 
 //-------------------------------------------------------------------
 static int RBF_HDR_MAGIC1 = 0x0DF00EE0;
@@ -238,11 +238,36 @@ static int rbf_font_load(char *file, font* f, int maxchar)
 }
 
 //-------------------------------------------------------------------
-/* CJK glyphs use 1-byte pseudo codes (0x81..0xFF + spare control bytes, see tools/gen_i18n.py).
- * Internal menu keys stay ASCII; only display strings contain these bytes. */
-static int __attribute__((noinline)) ml_cjk_draw_char(int x, int y, int ch, int fontspec) {
-    int slot = ml_cjk_slot((uint8_t)ch);
-    if (slot <= 0 || slot >= ML_CJK_SLOT_COUNT) return ML_CJK_WIDTH;
+/* UTF-8 decoding + Unicode CJK glyph table (see tools/gen_i18n.py).
+ * Menu keys stay ASCII; display strings are UTF-8. */
+static inline uint32_t ml_utf8_next(const char **p)
+{
+    const unsigned char *s = (const unsigned char *)*p;
+    if (s[0] < 0x80) { *p = (const char *)(s + 1); return s[0]; }
+    uint32_t cp; int n;
+    if ((s[0] & 0xE0) == 0xC0) { cp = s[0] & 0x1F; n = 1; }
+    else if ((s[0] & 0xF0) == 0xE0) { cp = s[0] & 0x0F; n = 2; }
+    else if ((s[0] & 0xF8) == 0xF0) { cp = s[0] & 0x07; n = 3; }
+    else
+    {
+        /* Not a valid UTF-8 lead byte: preserve ML's single-byte SYM_* glyphs
+         * (0x80..0x9F, e.g. SYM_ISO=0x80, SYM_F_SLASH=0x81, SYM_1_SLASH=0x82)
+         * used by flexinfo bars and menus; they must not turn into '?'. */
+        *p = (const char *)(s + 1);
+        return s[0];
+    }
+    for (int i = 1; i <= n; i++)
+    {
+        if ((s[i] & 0xC0) != 0x80) { *p = (const char *)(s + 1); return '?'; }
+        cp = (cp << 6) | (s[i] & 0x3F);
+    }
+    *p = (const char *)(s + n + 1);
+    return cp;
+}
+
+static int __attribute__((noinline)) ml_cjk_draw_char(int x, int y, uint32_t cp, int fontspec) {
+    int slot = ml_cjk_glyph_index(cp);
+    if (slot < 0) return ML_CJK_WIDTH;
 
     uint8_t * bmp = bmp_vram();
     int fg = FG_COLOR(fontspec);
@@ -270,9 +295,10 @@ static inline int rbf_font_height(font *rbf_font) {
     return rbf_font->hdr.height;
 }
 //-------------------------------------------------------------------
-static inline int rbf_char_width(font *rbf_font, int ch) {
-    if (ml_cjk_slot((uint8_t)ch)) return ML_CJK_WIDTH;
-    return (unsigned char)rbf_font->wTable[(uint8_t)ch];
+static inline int rbf_char_width(font *rbf_font, uint32_t cp) {
+    if (ml_cjk_glyph_index(cp) >= 0) return ML_CJK_WIDTH;
+    if (cp >= 256) return ML_CJK_WIDTH;
+    return (unsigned char)rbf_font->wTable[(uint8_t)cp];
 }
 
 //-------------------------------------------------------------------
@@ -284,16 +310,18 @@ int rbf_str_width(font *rbf_font, const char *str) {
     // and return the length of the longest line
     while (*str)
     {
-        if (*str == '\n')
+        const char *next = str;
+        uint32_t cp = ml_utf8_next(&next);
+        if (cp == '\n')
         {
             maxl = MAX(l, maxl);
             l = 0;
         }
         else
         {
-            l += rbf_char_width(rbf_font, *str);
+            l += rbf_char_width(rbf_font, cp);
         }
-        str++;
+        str = next;
     }
     maxl = MAX(l, maxl);
 
@@ -303,19 +331,31 @@ int rbf_str_width(font *rbf_font, const char *str) {
 int rbf_str_clipped_width(font *rbf_font, const char *str, int maxlen) {
     int l = 0;
     // Calculate how long the string is in pixels (possibly clipped to 'maxlen')
-    while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
-        l+=rbf_char_width(rbf_font, *str++);
-
+    while (*str)
+    {
+        const char *next = str;
+        uint32_t cp = ml_utf8_next(&next);
+        int w = rbf_char_width(rbf_font, cp);
+        if (l + w > maxlen) break;
+        l += w;
+        str = next;
+    }
     return l;
 }
 
 int rbf_strlen_clipped(font *rbf_font, const char *str, int maxlen) {
     int l = 0;
-    // Calculate how long the string is in characters (possibly clipped to 'maxlen')
-    char* str0 = (char*) str;
-    while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen)
-        l+=rbf_char_width(rbf_font, *str++);
-
+    // Calculate how long the string is in bytes (possibly clipped to 'maxlen')
+    const char *str0 = str;
+    while (*str)
+    {
+        const char *next = str;
+        uint32_t cp = ml_utf8_next(&next);
+        int w = rbf_char_width(rbf_font, cp);
+        if (l + w > maxlen) break;
+        l += w;
+        str = next;
+    }
     return str - str0;
 }
 
@@ -394,10 +434,10 @@ static void FAST font_draw_char_shadow(font *rbf_font, int x, int y, char *cdata
 }
 
 //-------------------------------------------------------------------
-static int FAST rbf_draw_char(font *rbf_font, int x, int y, int ch, int fontspec) {
-    ch = (uint8_t)ch;
-    if (ml_cjk_slot(ch))
+static int FAST rbf_draw_char(font *rbf_font, int x, int y, uint32_t ch, int fontspec) {
+    if (ml_cjk_glyph_index(ch) >= 0)
         return ml_cjk_draw_char(x, y, ch, fontspec);
+    ch = (uint8_t)ch;
     // Get char data pointer
     char* cdata = rbf_font_char(rbf_font, ch);
     
@@ -426,18 +466,21 @@ static int rbf_draw_string_c(font *rbf_font, int x, int y, const char *str, int 
      int l=0, i=0;
 
      while (*str) {
-          if (*str == '\n')
+          const char *next = str;
+          uint32_t cp = ml_utf8_next(&next);
+          if (cp == '\n')
           {
               l = 0;
               y += rbf_font->hdr.height;
-              str++;
+              str = next;
               i++;
               continue;
           }
           /* Ported from rizmarino/magiclantern-eosr v5.129: skip glyphs past BMP_W_PLUS so
            * text never wraps into the left edge of the next row. */
-          if (x + l + rbf_char_width(rbf_font, *str) > BMP_W_PLUS) { str++; i++; continue; }
-          l+=rbf_draw_char(rbf_font, x+l, y, *str++, (i==c)?fontspec1:fontspec2);
+          if (x + l + rbf_char_width(rbf_font, cp) > BMP_W_PLUS) { str = next; i++; continue; }
+          l += rbf_draw_char(rbf_font, x+l, y, cp, (i==c)?fontspec1:fontspec2);
+          str = next;
           ++i;
      }
      return l;
@@ -492,16 +535,20 @@ static int rbf_draw_clipped_string(font *rbf_font, int x, int y, const char *str
         // Draw chars from string up to max pixel length
         indent = 1;
         int condensed = 0;
-        while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen && x+l+rbf_char_width(rbf_font, *str) <= BMP_W_PLUS)
+        while (*str)
         {
-            l += rbf_draw_char(rbf_font, x+l, y, *str, fontspec | (condensed ? FONT_CONDENSED : 0) );
+            const char *next = str;
+            uint32_t cp = ml_utf8_next(&next);
+            int w = rbf_char_width(rbf_font, cp);
+            if (l + w > maxlen || x + l + w > BMP_W_PLUS) break;
+            l += rbf_draw_char(rbf_font, x+l, y, cp, fontspec | (condensed ? FONT_CONDENSED : 0) );
             int l0 = l;
 
-            if (*(str+1))
+            if (*next)
             {
                 /* Bresenham step */
-                if (*str != ' ' && *str != '*') indent = 0;
-                int repeat = is_mono ? 3 : indent ? 0 : space < 0 ? 1 : *c == ' ' ? 10 : 2;
+                if (cp != ' ' && cp != '*') indent = 0;
+                int repeat = is_mono ? 3 : indent ? 0 : space < 0 ? 1 : cp == ' ' ? 10 : 2;
                 condensed = 0;
                 for (int i = 0; i < repeat; i++)
                 {
@@ -523,16 +570,20 @@ static int rbf_draw_clipped_string(font *rbf_font, int x, int y, const char *str
                 bmp_fill(bg, x+l0, y, l-l0, rbf_font->hdr.height);
             }
             
-            i++; str++;
+            i++; str = next;
         }
     }
     else
     {
         // Draw chars from string up to max pixel length
-        while (*str && l+rbf_char_width(rbf_font, *str)<=maxlen && x+l+rbf_char_width(rbf_font, *str) <= BMP_W_PLUS)
+        while (*str)
         {
-            l+=rbf_draw_char(rbf_font, x+l, y, *str++, fontspec);
-            i++;
+            const char *next = str;
+            uint32_t cp = ml_utf8_next(&next);
+            int w = rbf_char_width(rbf_font, cp);
+            if (l + w > maxlen || x + l + w > BMP_W_PLUS) break;
+            l += rbf_draw_char(rbf_font, x+l, y, cp, fontspec);
+            i++; str = next;
         }
     }
     return l;

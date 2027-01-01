@@ -216,6 +216,45 @@ static void dump_rom_task(void* priv, int unused)
     dump_big_seg(4, "ML/LOGS/RAM4.BIN");
 }
 
+#ifdef CONFIG_DIGIC_8X
+/* v11: low-risk probe before the full dump - 8 MiB of ROM0 via 256 KiB heap chunks.
+ * Verifies that ROM0_ADDR is readable through memcpy without touching ROM1/RAM4. */
+static void dump_rom_head_task(void* priv, int unused)
+{
+    msleep(200);
+    FILE * f = FIO_CreateFile("ML/LOGS/ROM0_HEAD.BIN");
+    if (!f)
+    {
+        bmp_printf(FONT_LARGE, 0, 100, "Cannot create ROM0_HEAD.BIN");
+        return;
+    }
+
+    const int chunk_size = 0x40000; /* 256 KiB */
+    char * buf = malloc(chunk_size);
+    if (!buf)
+    {
+        bmp_printf(FONT_LARGE, 0, 100, "Couldn't alloc for chunk save");
+        FIO_CloseFile(f);
+        return;
+    }
+
+    for (int i = 0; i < 32; i++)
+    {
+        bmp_printf(FONT_LARGE, 0, 130, "ROM0 head: %d/32", i);
+        memcpy(buf, (void *)(ROM0_ADDR + i * chunk_size), chunk_size);
+        sync_caches();
+        if (FIO_WriteFile(f, buf, chunk_size) != chunk_size)
+        {
+            bmp_printf(FONT_LARGE, 0, 170, "Write failed at %d", i);
+            break;
+        }
+    }
+    free(buf);
+    FIO_CloseFile(f);
+    bmp_printf(FONT_LARGE, 0, 210, "ROM0 head done");
+}
+#endif
+
 static void dump_img_task(void* priv, int unused)
 {
     for (int i = 5; i > 0; i--)
@@ -1144,6 +1183,14 @@ static struct menu_entry debug_menus[] = {
         .help = "ROM0.BIN:E0000000, ROM1.BIN:F0000000, RAM4.BIN"
     #endif
     },
+#ifdef CONFIG_DIGIC_8X
+    {
+        .name        = "Dump ROM0 head (8MB)",
+        .priv        = dump_rom_head_task,
+        .select      = run_in_separate_task,
+        .help        = "Probe: ML/LOGS/ROM0_HEAD.BIN, 8MB from E0000000."
+    },
+#endif
     {
         .name        = "Dump image buffers",
         .priv        = dump_img_task,
